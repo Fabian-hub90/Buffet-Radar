@@ -1,0 +1,10 @@
+{
+ "name": "Fabians Wurzelwerk",
+ "short_name": "Wurzelwerk",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef0e3",
+ "theme_color": "#2f6b3a",
+ "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]
+}
