@@ -177,6 +177,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .qq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .qb{display:flex;gap:4px}.qb button{min-height:40px;padding:0 10px;border-color:var(--line);font-size:14px}.qb button{color:var(--ink)}.qb button[aria-pressed=true]{background:var(--grn);color:var(--on);border-color:var(--grn)}
 @media(max-width:520px){.qq{grid-template-columns:minmax(0,1fr)}}
+.ids{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px}
+.cp{min-height:32px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.cp span{color:var(--grn)}
+a.look{font-size:13px;color:var(--grn);font-weight:600}
+.depot{background:var(--pan);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.isrow{display:flex;gap:8px;margin-top:4px}.isrow button{flex:none}.isrow input{flex:1;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 </style>
 <dialog id="dlg"><div class="dh"><h3 id="dT"></h3><button id="dX" aria-label="Schließen">✕</button></div><div class="db" id="dB"></div></dialog>
@@ -201,6 +207,10 @@ let key=ls.get('br_key','');
 let list=ls.get('br_list',['AAPL','KO','AXP','BAC','MCO','CVX','GOOGL']);
 let cache=key?ls.get('br_cache',{}):{};
 let qa=ls.get('br_qa',{});
+let isins=ls.get('br_isin',{});
+const isinOk=v=>{if(!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(v))return false;const d=[...v].map(c=>/\d/.test(c)?c:String(c.charCodeAt(0)-55)).join('');let sum=0;for(let i=0;i<d.length;i++){let n=+d[d.length-1-i];if(i%2){n*=2;if(n>9)n-=9}sum+=n}return sum%10===0};
+const cp=(t,l)=>`<button class="cp" data-cp="${esc(t)}">${l?esc(l)+' ':''}${esc(t)} <span aria-hidden="true">⧉</span></button>`;
+const idLine=sym=>isins[sym]?cp(isins[sym],'ISIN'):`${cp(sym)} <a class="look" href="https://www.google.com/search?q=${encodeURIComponent((cache[sym]?.prof?.name||sym)+' '+sym+' ISIN')}" target="_blank" rel="noopener">ISIN suchen</a>`;
 const live={},err={},inflight=new Set();let prevTop=new Set(),page='liste';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const MAXL=50;
@@ -290,7 +300,7 @@ function render(){
   :`<span class="mut small">Beste Kaufempfehlung</span><span class="big">Abwarten</span><span class="small mut">Kein Titel der Liste hat Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} %. Gute Firmen zum fairen Preis stehen unter „Beobachten“.</span>`;
  const rows=all.filter(r=>filter==='all'||r.v===filter);
  const loading=list.filter(s=>!cache[s]?.m);
- $('#tb').innerHTML=rows.map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="small mut">${esc(r.sym)}${r.open?` · <span class="dn">${r.open} Fragen offen</span>`:''}</span></td><td class="r num" id="p_${esc(r.sym).replace(/[^\w]/g,'_')}">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}${r.adj?` <span class="small ${r.adj<0?'dn':'mut'}">${r.adj>0?'+':''}${r.adj} News</span>`:''}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td></tr>`).join('')
+ $('#tb').innerHTML=rows.map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span>${r.open?`<span class="small dn">${r.open} Fragen offen</span>`:''}</td><td class="r num" id="p_${esc(r.sym).replace(/[^\w]/g,'_')}">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}${r.adj?` <span class="small ${r.adj<0?'dn':'mut'}">${r.adj>0?'+':''}${r.adj} News</span>`:''}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td></tr>`).join('')
   +loading.map(s=>`<tr><td class="nm"><b>${esc(s)}</b><span class="small ${err[s]?'dn':'mut'}">${err[s]?esc(err[s]):'lädt …'}</span></td><td></td><td></td><td></td><td></td><td>${err[s]?`<button data-rm="${esc(s)}">Entfernen</button>`:''}</td></tr>`).join('')
   +(!rows.length&&!loading.length?`<tr><td colspan="6" class="mut">Keine Aktie in dieser Gruppe.</td></tr>`:'');
  if(lastUpd)$('#upd').textContent='Zuletzt aktualisiert: '+lastUpd.toLocaleTimeString('de-DE');
@@ -304,6 +314,11 @@ function detail(sym,keep){
  $('#dB').innerHTML=`<p style="margin:0 0 14px"><span class="v ${r.v}">${VT[r.v]}</span> <span class="num">${nf(r.p)} ${esc(r.cur)}</span> <span class="num ${r.dp<0?'dn':''}">${r.dp==null?'':(r.dp>0?'+':'')+nf(r.dp)+' %'}</span></p>
 <div class="big3"><div><b>${r.score}</b><span>Buffett-Score${r.adj?` (Kennzahlen ${r.base}, News ${r.adj>0?'+':''}${r.adj})`:''}</span></div><div><b>${r.iv==null?'–':nf(r.iv)}</b><span>Innerer Wert</span></div><div><b class="${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</b><span>Sicherheits­marge</span></div></div>
 <p>${esc(reason(r))}</p>
+<div class="depot"><b>Für dein Depot</b>
+<div class="ids" style="margin:6px 0 8px">${isins[sym]?cp(isins[sym],'ISIN'):''} ${cp(sym,'Kürzel')}</div>
+<label class="small mut" for="isinIn">ISIN ${isins[sym]?'ändern':'eintragen'} – einmal nachschlagen, dann immer mit einem Tipp kopieren</label>
+<div class="isrow"><input id="isinIn" value="${esc(isins[sym]||'')}" placeholder="z. B. US…" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="isinSave" class="pri">Speichern</button></div>
+<p class="small" id="isinMsg" style="margin:6px 0 0"><a class="look" href="https://www.google.com/search?q=${encodeURIComponent(r.name+' '+sym+' ISIN')}" target="_blank" rel="noopener">ISIN im Internet nachschlagen ↗</a>${/^[A-Z]+$/.test(sym)?' · Bei Weltkonzernen ist das die US-Notierung (ADR); im Depot findest du auch die Heimatbörse.':''}</p></div>
 <h3 style="font-size:20px;margin:18px 0 4px">Deine Einschätzung</h3>
 <p class="small mut" style="margin:0 0 6px">Buffetts Grundsätze, die keine Zahl messen kann. Unbeantwortet zählen sie nicht.</p>
 ${QS.map(q=>`<div class="qq"><div><b>${q.n}</b><br><span class="small mut">${q.why}</span></div><div class="qb">${[['y','Ja'],['u','Unsicher'],['n','Nein']].map(([v,l])=>`<button data-q="${q.k}:${v}" aria-pressed="${r.ans[q.k]===v}">${l}</button>`).join('')}</div></div>`).join('')}
@@ -317,6 +332,7 @@ ${(cache[sym]?.n?.items||[]).slice(0,10).map(a=>`<div class="nw"><span class="tg
 <div class="row"><button id="dRef">Kennzahlen neu laden</button>${list.includes(sym)?'<button id="dRm">Von Liste entfernen</button>':'<button id="dAdd" class="pri">Auf meine Liste</button>'}</div>`;
  if(!keep)$('#dlg').showModal();
  if($('#dRm'))$('#dRm').onclick=()=>{list=list.filter(s=>s!==sym);ls.set('br_list',list);unsub(sym);$('#dlg').close();open=null;render()};
+ $('#isinSave').onclick=()=>{const v=$('#isinIn').value.trim().toUpperCase().replace(/\s/g,'');if(!v){delete isins[sym];ls.set('br_isin',isins);render();return}if(!isinOk(v)){$('#isinMsg').innerHTML='<span class="dn">Das ist keine gültige ISIN – bitte noch einmal prüfen (12 Zeichen, z. B. US0378331005).</span>';return}isins[sym]=v;ls.set('br_isin',isins);detail(sym,true);render()};
  if($('#dAdd'))$('#dAdd').onclick=()=>{addSym(sym);detail(sym,true)};
  $('#dRef').onclick=()=>key?load(sym,true):null;
 }
@@ -421,7 +437,7 @@ function renderTop(){
  $('#tProgT').textContent=done<UNI.length?`Geprüft: ${done} von ${UNI.length} Aktien – beim ersten Mal etwa 15–20 Minuten. App dafür offen lassen.`:`Alle ${UNI.length} Aktien geprüft. Kurse der Kandidaten werden alle paar Minuten erneuert, Kennzahlen täglich.`;
  $('#tPick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · Marge ${nf(best.mos,0)} %</span><span class="small mut">${esc(reason(best))}</span>`:`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">Abwarten</span><span class="small mut">Sobald eine Aktie Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} % erreicht, erscheint sie hier automatisch.</span>`;
  const now=new Set(all.map(r=>r.sym));
- $('#tb2').innerHTML=all.map((r,i)=>`<tr data-s="${esc(r.sym)}" class="${prevTop.size&&!prevTop.has(r.sym)?'flash':''}"><td class="rk">${i+1}</td><td class="nm"><b>${esc(r.name)}</b><span class="small mut">${esc(r.sym)}</span></td><td class="r num">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td><td>${list.includes(r.sym)?'<span class="small mut">auf Liste</span>':`<button class="add" data-add2="${esc(r.sym)}">+ Liste</button>`}</td></tr>`).join('')||`<tr><td colspan="8" class="mut">${done?'Noch keine Aktie erfüllt die Regeln. Die Suche läuft weiter.':'Suche startet …'}</td></tr>`;
+ $('#tb2').innerHTML=all.map((r,i)=>`<tr data-s="${esc(r.sym)}" class="${prevTop.size&&!prevTop.has(r.sym)?'flash':''}"><td class="rk">${i+1}</td><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span></td><td class="r num">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td><td>${list.includes(r.sym)?'<span class="small mut">auf Liste</span>':`<button class="add" data-add2="${esc(r.sym)}">+ Liste</button>`}</td></tr>`).join('')||`<tr><td colspan="8" class="mut">${done?'Noch keine Aktie erfüllt die Regeln. Die Suche läuft weiter.':'Suche startet …'}</td></tr>`;
  prevTop=now;
 }
 function addSym(s){
@@ -432,6 +448,8 @@ function addSym(s){
 function alertMsg(t){setStat('',t)}
 function route(){page=location.hash==='#top'?'top':'liste';$('#pgList').hidden=page!=='liste';$('#pgTop').hidden=page!=='top';$('#tL').setAttribute('aria-current',page==='liste'?'page':'false');$('#tT').setAttribute('aria-current',page==='top'?'page':'false');render()}
 addEventListener('hashchange',route);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;e.stopPropagation();e.preventDefault();const t=b.dataset.cp,old=b.innerHTML;try{await navigator.clipboard.writeText(t);b.textContent='Kopiert ✓'}catch(x){const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');b.textContent='Kopiert ✓'}catch(y){b.textContent=t}i.remove()}setTimeout(()=>{b.innerHTML=old},1500)},true);
+document.addEventListener('click',e=>{if(e.target.closest('a.look'))e.stopPropagation()},true);
 $('#tb2').onclick=e=>{const a=e.target.closest('[data-add2]')?.dataset.add2;if(a){addSym(a);return}const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
 
 /* ---------- Beispieldaten (nur ohne Schlüssel) ---------- */
@@ -456,7 +474,7 @@ $('#sf').onsubmit=async e=>{
   $('#res').innerHTML=r.length?r.map(x=>`<div><span><b>${esc(x.displaySymbol||x.symbol)}</b> <span class="mut">${esc(x.description)}${x.symbol.includes('.')?' · Auslandsbörse, im Gratis-Paket oft ohne Daten':' · US-Börse'}</span></span><button data-add="${esc(x.symbol)}">${list.includes(x.symbol)?'Auf Liste':'Hinzufügen'}</button></div>`).join(''):'<div><span class="mut">Nichts gefunden. Versuche den Firmennamen (z. B. „ASML“) – europäische Aktien findest du oft über ihr US-Kürzel.</span></div>';
  }catch(err){$('#res').innerHTML=`<div><span>${esc(err.message)}</span></div>`}
 };
-$('#res').onclick=e=>{const s=e.target.closest('[data-add]')?.dataset.add;if(!s||list.includes(s))return;if(addSym(s))e.target.textContent='Auf Liste';else e.target.textContent='Liste voll'};
+$('#res').onclick=e=>{const s=e.target.closest('[data-add]')?.dataset.add;if(!s||list.includes(s))return;const qv=$('#q').value.trim().toUpperCase();if(isinOk(qv)&&!isins[s]){isins[s]=qv;ls.set('br_isin',isins)}if(addSym(s))e.target.textContent='Auf Liste';else e.target.textContent='Liste voll'};
 
 /* ---------- Bedienung ---------- */
 $('#tb').onclick=e=>{const rm=e.target.closest('[data-rm]')?.dataset.rm;if(rm){list=list.filter(x=>x!==rm);delete err[rm];ls.set('br_list',list);unsub(rm);render();return}const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
