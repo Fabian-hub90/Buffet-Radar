@@ -5,53 +5,70 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Buffett-Radar">
-<meta name="theme-color" content="#e7e4df">
-<title>Buffett-Radar</title>
-<meta name="claude:search" content="Aktien-Dashboard, das Live-Kurse mit Kennzahlen nach Warren Buffett verbindet und daraus automatisch eine Kaufempfehlung ableitet. Man sucht Aktien per Ticker, Name oder ISIN, legt sie auf die Beobachtungsliste und sieht Score, inneren Wert und Sicherheitsmarge. Steinfarbener Grund, schwarze Typografie und ziegelrote Akzente, gebaut als große, sauber linierte Tabelle. Ähnlich einem Value-Investing-Screener oder Aktien-Scanner.">
+<meta name="apple-mobile-web-app-title" content="Wurzelwerk">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="theme-color" content="#2f6b3a">
+<title>Fabians Wurzelwerk</title>
+<meta name="claude:search" content="Persönliches Aktiendepot-Dashboard in Naturgrün, das Live-Kurse mit Value-Investing-Kennzahlen nach den Regeln von Warren Buffett verbindet und automatisch Kaufempfehlungen ableitet. Eine eigene Beobachtungsliste mit bis zu 50 Aktien und eine automatische weltweite Rangliste der besten Aktien. Waldgrüne Kopfleiste mit Hügeln, helle Salbei-Flächen, erdige Akzente. Ähnlich einem Aktien-Screener oder Value-Scanner.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#efebe6);--mut:light-dark(#69635c,#a39c93);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cdc8bf,#3a3530);--acc:light-dark(#c8371e,#ef5d42)}
+:root{color-scheme:light dark;--bg:light-dark(#eef0e3,#111912);--ink:light-dark(#1c2a1e,#e5ead9);--mut:light-dark(#5d6a56,#9ba792);--pan:light-dark(#fafbf4,#1a251c);--line:light-dark(#d2d9c3,#2d3b2f);--acc:light-dark(#b0502c,#e27b57);--grn:light-dark(#2f6b3a,#8cc66a);--on:light-dark(#fff,#10200f);--forest:light-dark(#24502f,#1b3a22);--sun:light-dark(#9a7417,#e2bd5c);--soil:light-dark(#e4dcc6,#2a2419)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,-apple-system,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{max-width:1180px;margin:auto;padding:0 16px 64px}
 h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}
-button{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:none;padding:0 16px;font-weight:600;cursor:pointer}
-button.pri{background:var(--ink);color:var(--bg)}
+button{min-height:44px;border-radius:12px;border:1.5px solid var(--grn);color:var(--grn);background:none;padding:0 16px;font-weight:600;cursor:pointer}
+button.pri{background:var(--grn);color:var(--on)}
 input{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--pan);padding:0 12px;width:100%}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.small{font-size:13px}.up{color:var(--ink)}.dn{color:var(--acc)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.small{font-size:13px}.up{color:var(--grn)}.dn{color:var(--acc)}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <style>
-header{display:flex;align-items:center;gap:12px;padding:18px 0 14px;border-bottom:2px solid var(--ink)}
-header h1{font-size:22px;flex:1}
-#stat{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
-#dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}
-#dot.live{background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.band{position:relative;background:linear-gradient(170deg,#3b7a45,#24502f 70%);color:#eef4e2;padding:calc(14px + env(safe-area-inset-top)) 16px 46px;overflow:hidden}
+.band .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.band .logo{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+.band h1{font-size:24px}.band .sub{font-size:13px;opacity:.8}
+.band .tt{flex:1}
+.band button{border-color:rgb(255 255 255/.55);color:#fff}
+.band .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:44px}
+#stat{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9}
+#dot{width:9px;height:9px;border-radius:50%;background:#a9b59d}
+#dot.live{background:#b9e48f;box-shadow:0 0 0 4px rgb(185 228 143/.3)}
+@media(max-width:480px){#statT{display:none}}
 </style>
+<header class="band"><div class="in"><img class="logo" src="icon.png" alt=""><div class="tt"><h1>Wurzelwerk</h1><div class="sub">Fabians Aktiendepot</div></div><span id="stat"><span id="dot"></span><span id="statT">Startet …</span></span><button id="setB" aria-label="Einstellungen">Einstellungen</button></div>
+<svg class="hills" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 6 300 8 460 24 S760 40 900 22 S1100 4 1200 18 V44 H0Z" fill="#6f9a4c" opacity=".55"/><path d="M0 38 C200 22 380 26 560 34 S900 44 1200 30 V44 H0Z" fill="var(--bg)"/></svg></header>
 <main>
-<header><h1>Buffett-Radar</h1><span id="stat"><span id="dot"></span><span id="statT">Startet …</span></span><button id="setB" aria-label="Einstellungen">Einstellungen</button></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:30px 0 26px;align-items:end}
-.hero h2{font-size:clamp(32px,6vw,52px)}
-.pick{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;display:grid;gap:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:26px 0 26px;align-items:end}
+.hero h2{font-size:clamp(32px,6vw,52px);color:var(--forest)}
+:root[data-theme=dark] .hero h2{color:var(--ink)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h2{color:var(--ink)}}
+.pick{background:linear-gradient(160deg,var(--forest),#2f6b3a);color:#eef4e2;border-radius:18px;box-shadow:0 6px 20px rgb(36 80 47/.18);padding:20px;display:grid;gap:6px}
 .pick .big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1}
-.pick .mut{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.pick .mut{color:rgb(238 244 226/.75)}
 .kf{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
 .kf b{display:block;font-size:40px;line-height:1;font-weight:800}
 .kf span{font-size:13px;color:var(--mut)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
-#demo{background:var(--acc);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:16px;display:none}
-#demo button{border-color:#fff;color:#fff;min-height:36px;margin-left:8px;padding:0 12px}
+#demo{background:var(--soil);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:16px;display:none}
+#demo button{min-height:36px;margin-left:8px;padding:0 12px}
 </style>
+<style>
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs a{flex:1;text-align:center;padding:11px 8px;border-radius:999px;background:var(--pan);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;min-height:44px}
+.tabs a[aria-current=page]{background:var(--grn);color:var(--on);border-color:var(--grn)}
+</style>
+<nav class="tabs"><a href="#liste" id="tL">Meine Liste</a><a href="#top" id="tT">Weltweit Top</a></nav>
+<div id="pgList">
 <div id="demo">Beispieldaten – zum Ausprobieren. Trage deinen kostenlosen Finnhub-Schlüssel ein, dann kommen echte Kurse und Kennzahlen.<button id="demoB">Schlüssel eintragen</button></div>
 <section class="hero">
 <div><h2 id="headline">Kennzahlen werden geladen</h2>
@@ -62,7 +79,7 @@ header h1{font-size:22px;flex:1}
 <style>
 .srch{display:flex;gap:10px;padding:16px 0}
 #res{display:grid;gap:6px;margin-bottom:10px}
-#res div{display:flex;align-items:center;gap:10px;background:var(--pan);border-radius:10px;padding:8px 8px 8px 14px}
+#res div{display:flex;align-items:center;gap:10px;background:var(--pan);border-radius:14px;padding:8px 8px 8px 14px}
 #res div span{flex:1}
 </style>
 <form class="srch" id="sf"><input id="q" placeholder="Ticker, Name oder ISIN (z. B. US0378331005)" autocomplete="off" aria-label="Aktie suchen"><button class="pri">Suchen</button></form>
@@ -71,18 +88,18 @@ header h1{font-size:22px;flex:1}
 <style>
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
 .chips button{min-height:38px;border-color:var(--line)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button{color:var(--ink);border-radius:999px}.chips button[aria-pressed=true]{background:var(--grn);color:var(--on);border-color:var(--grn)}
 table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--grn)}
 td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--pan) 60%,transparent)}
 td.r,th.r{text-align:right}
 .nm b{display:block;font-size:17px}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;width:100%;max-width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
-.bar i{display:block;height:100%;background:var(--ink)}
-.v{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;border:1.5px solid var(--ink);white-space:nowrap}
-.v.buy{background:var(--ink);color:var(--bg)}.v.avoid{border-color:var(--acc);color:var(--acc)}.v.na{border-color:var(--line);color:var(--mut)}
-.flash{animation:fl .8s}@keyframes fl{from{background:color-mix(in srgb,var(--acc) 22%,transparent)}}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8cc66a,var(--grn));border-radius:4px}
+.v{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;border:1.5px solid var(--sun);color:var(--sun);white-space:nowrap}
+.v.buy{background:var(--grn);border-color:var(--grn);color:var(--on)}.v.avoid{border-color:var(--acc);color:var(--acc)}.v.na{border-color:var(--line);color:var(--mut)}
+.flash{animation:fl .8s}@keyframes fl{from{background:color-mix(in srgb,var(--grn) 25%,transparent)}}
 </style>
 <section>
 <h2 style="font-size:28px">Beobachtungsliste</h2>
@@ -90,9 +107,31 @@ td.r,th.r{text-align:right}
 <table class="stack"><thead><tr><th>Aktie</th><th class="r">Kurs</th><th class="r">Heute</th><th>Buffett-Score</th><th class="r">Sicherheitsmarge</th><th>Urteil</th></tr></thead><tbody id="tb"></tbody></table>
 <p class="small mut" id="upd"></p>
 </section>
+</div>
 
 <style>
-.how{margin-top:40px;border-top:2px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0 6px;max-width:420px}.prog i{display:block;height:100%;background:var(--grn)}
+.rk{font-size:22px;font-weight:800;width:1.6em;color:var(--grn)}
+.add{min-height:36px;border-radius:999px;padding:0 12px;font-size:14px}
+</style>
+<div id="pgTop" hidden>
+<section class="hero">
+<div><h2 id="tHead">Weltweite Suche startet</h2>
+<p class="mut" id="tSub" style="margin:10px 0 0"></p>
+<div class="prog"><i id="tProg" style="width:0"></i></div>
+<p class="small mut" id="tProgT"></p></div>
+<div class="pick" id="tPick"><span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">–</span></div>
+</section>
+<section>
+<h2 style="font-size:28px">Rangliste nach Buffett-Regeln</h2>
+<p class="small mut" style="margin:6px 0 10px">Ordnet sich bei jeder Kursänderung neu. Neu aufgestiegene Aktien leuchten kurz auf.</p>
+<table class="stack"><thead><tr><th>Platz</th><th>Aktie</th><th class="r">Kurs</th><th class="r">Heute</th><th>Buffett-Score</th><th class="r">Sicherheitsmarge</th><th>Urteil</th><th></th></tr></thead><tbody id="tb2"></tbody></table>
+<p class="small mut">Durchsucht rund 300 große Aktien, die an US-Börsen gehandelt werden – US-Konzerne und Weltkonzerne aus Europa, Asien und Amerika. Mehr gibt der kostenlose Finnhub-Schlüssel nicht her. Die Suche läuft, solange die App geöffnet ist; Ergebnisse bleiben gespeichert. Fragen zu Geschäft, Management und Burggraben zählen erst, wenn du sie beantwortest.</p>
+</section>
+</div>
+
+<style>
+.how{margin-top:40px;border-top:2px solid var(--grn);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .how h2{font-size:26px;margin-bottom:12px}
 .how li{margin-bottom:6px}
 .how code{background:var(--pan);padding:1px 5px;border-radius:5px;font-size:14px}
@@ -101,25 +140,28 @@ td.r,th.r{text-align:right}
 <section class="how">
 <div><h2>So entsteht die Empfehlung</h2>
 <ol id="crit"></ol>
-<p><b>Innerer Wert:</b> Gewinn je Aktie wächst 10 Jahre mit dem 5-Jahres-Wachstum (gedeckelt), alle Gewinne plus Endwert (KGV <span id="tpeT"></span>) werden mit <span id="discT"></span> % pro Jahr abgezinst. <b>Sicherheitsmarge</b> = Abstand des Kurses zum inneren Wert.</p>
+<p><b>Deine Einschätzung:</b> Pro Aktie beantwortest du drei Fragen – Kompetenzkreis, Management, Burggraben. „Ja“ zählt voll, „Unsicher“ halb, „Nein“ gar nicht. Wer das Geschäft nicht versteht, kauft nicht: Dann heißt das Urteil immer „Meiden“.</p>
+<p><b>Innerer Wert:</b> Die Owner Earnings je Aktie (der kleinere Wert aus Gewinn und freiem Cashflow) wachsen 10 Jahre mit dem 5-Jahres-Wachstum (gedeckelt), alle Erträge plus Endwert (KGV <span id="tpeT"></span>) werden mit <span id="discT"></span> % pro Jahr abgezinst. <b>Sicherheitsmarge</b> = Abstand des Kurses zum inneren Wert.</p>
 <p><b>Kaufen</b>, wenn Score ≥ <span id="scT"></span> und Sicherheitsmarge ≥ <span id="mosT"></span> %. <b>Beobachten</b> bei gutem Unternehmen zu teurem Preis (oder Score ≥ 50 mit Marge). Sonst <b>Meiden</b>. Alle Schwellen lassen sich in den Einstellungen ändern.</p>
+<p><b>Nachrichten:</b> Meldungen der letzten 7 Tage werden nach positiven und negativen Schlüsselwörtern eingestuft, neuere zählen mehr. Die Stimmung verschiebt den Score um bis zu ± <span id="nwT"></span> Punkte – bei weniger als 5 klaren Meldungen entsprechend schwächer.</p>
 <p class="small mut">Eine mechanische Regel, keine Anlageberatung. Kennzahlen kommen aus Jahres-/TTM-Daten und können bei Banken und Versicherern (keine Bruttomarge, andere Verschuldung) wenig aussagen.</p></div>
 <div><h2>Datenquellen (API)</h2>
 <ul>
 <li><b>Live-Kurse:</b> <code>wss://ws.finnhub.io</code> – Echtzeit-Trades (US-Börsen), sonst alle 60 s <code>/quote</code></li>
 <li><b>Kennzahlen:</b> <code>/stock/metric?metric=all</code> – Buchwert je Aktie, Margen, ROE, Verschuldung, Gewinn je Aktie, Wachstum</li>
 <li><b>Stammdaten:</b> <code>/stock/profile2</code> – Name, Währung, Börse</li>
+<li><b>Nachrichten:</b> <code>/company-news</code> – Meldungen der letzten 7 Tage (Nordamerika), stündlich aktualisiert</li>
 <li><b>Suche:</b> <code>/search?q=</code> – Ticker, Name oder ISIN</li>
 </ul>
-<p class="small mut">Anbieter: Finnhub, kostenloser Schlüssel (60 Abrufe/Minute). Kennzahlen werden 24 h zwischengespeichert, damit das Limit reicht. Der Schlüssel bleibt nur in diesem Browser.</p>
+<p class="small mut">Anbieter: Finnhub, kostenloser Schlüssel (60 Abrufe/Minute). Kennzahlen werden 24 h zwischengespeichert, damit das Limit reicht. Die eigene Liste hat immer Vorrang vor der weltweiten Suche. Der Schlüssel bleibt nur in diesem Browser.</p>
 <p class="small mut">Aufs iPhone: Datei hosten (z. B. GitHub Pages), in Safari öffnen → Teilen → „Zum Home-Bildschirm“.</p></div>
 </section>
 </main>
 
 <style>
-dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
 dialog::backdrop{background:rgb(0 0 0/.45)}
-.dh{display:flex;align-items:start;gap:12px;padding:20px 20px 12px;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--bg)}
+.dh{display:flex;align-items:start;gap:12px;padding:20px 20px 12px;border-bottom:2px solid var(--grn);position:sticky;top:0;background:var(--bg)}
 .dh h3{font-size:26px;flex:1}
 .db{padding:16px 20px 22px}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
@@ -127,9 +169,14 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .big3 b{display:block;font-size:24px;line-height:1.1}
 .big3 span{font-size:13px;color:var(--mut)}
 .cr td{padding:10px 6px}
-.ok{font-weight:800}.no{font-weight:800;color:var(--acc)}
+.ok{font-weight:800;color:var(--grn)}.no{font-weight:800;color:var(--acc)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .grid2 label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.nw{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.nw a{color:var(--ink);font-weight:600}
+.tg{flex:none;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;border:1.5px solid var(--line);height:fit-content}.tg.p{background:var(--grn);color:var(--on);border-color:var(--grn)}.tg.n{border-color:var(--acc);color:var(--acc)}
+.qq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qb{display:flex;gap:4px}.qb button{min-height:40px;padding:0 10px;border-color:var(--line);font-size:14px}.qb button{color:var(--ink)}.qb button[aria-pressed=true]{background:var(--grn);color:var(--on);border-color:var(--grn)}
+@media(max-width:520px){.qq{grid-template-columns:minmax(0,1fr)}}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 </style>
 <dialog id="dlg"><div class="dh"><h3 id="dT"></h3><button id="dX" aria-label="Schließen">✕</button></div><div class="db" id="dB"></div></dialog>
@@ -147,17 +194,22 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={roe:15,nm:10,gm:40,de:0.5,cr:1,eg:7,pe:20,pb:3,score:70,mos:25,disc:10,tpe:15,gcap:15};
-const LBL={score:'Mindest-Score Kaufen',mos:'Mindest-Sicherheitsmarge %',disc:'Abzinsung % p. a.',tpe:'End-KGV',gcap:'Max. Wachstum % p. a.'};
+const DEF={roe:15,nm:10,gm:40,de:0.5,cr:1,eg:7,pe:20,pb:3,score:70,mos:25,disc:10,tpe:15,gcap:15,newsW:10,cash:80,loss:0,roest:80,bvg:7};
+const LBL={score:'Mindest-Score Kaufen',mos:'Mindest-Sicherheitsmarge %',disc:'Abzinsung % p. a.',tpe:'End-KGV',gcap:'Max. Wachstum % p. a.',newsW:'Gewicht Nachrichten (± Punkte)'};
 let cfg={...DEF,...ls.get('br_cfg',{})};
 let key=ls.get('br_key','');
 let list=ls.get('br_list',['AAPL','KO','AXP','BAC','MCO','CVX','GOOGL']);
 let cache=key?ls.get('br_cache',{}):{};
-const live={};
+let qa=ls.get('br_qa',{});
+const live={},err={},inflight=new Set();let prevTop=new Set(),page='liste';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const MAXL=50;
 let filter='all',open=null,dirty=false,ws=null,lastUpd=null;
 
 const pick=(m,...ks)=>{for(const k of ks){const v=m?.[k];if(typeof v==='number'&&isFinite(v))return v}return null};
 const eps=m=>pick(m,'epsTTM','epsBasicExclExtraItemsTTM','epsExclExtraItemsTTM','epsInclExtraItemsTTM','epsAnnual');
+const ser=(c,k)=>(c?.ser?.[k]||[]).filter(x=>typeof x.v==='number').slice(0,10);
+const pctS=a=>a.some(x=>Math.abs(x.v)>3)?a.map(x=>x.v):a.map(x=>x.v*100);
 const CRIT=[
  {k:'roe',n:'Eigenkapitalrendite (ROE)',s:'ROE',why:'Verdient das Unternehmen viel auf das Kapital der Eigentümer?',u:'%',hi:1,w:2,f:m=>pick(m,'roe5Y','roeTTM','roeRfy')},
  {k:'nm',n:'Nettomarge',s:'Nettomarge',why:'Hohe Margen zeigen Preissetzungsmacht – einen Burggraben.',u:'%',hi:1,w:2,f:m=>pick(m,'netProfitMarginTTM','netProfitMarginAnnual','netProfitMargin5Y')},
@@ -165,54 +217,84 @@ const CRIT=[
  {k:'de',n:'Schulden / Eigenkapital',s:'Schulden/EK',why:'Buffett mag wenig Schulden.',u:'',hi:0,w:2,f:m=>pick(m,'totalDebt/totalEquityAnnual','totalDebt/totalEquityQuarterly')},
  {k:'cr',n:'Liquidität (Current Ratio)',s:'Liquidität',why:'Kurzfristige Rechnungen sicher bezahlbar.',u:'',hi:1,w:1,f:m=>pick(m,'currentRatioAnnual','currentRatioQuarterly')},
  {k:'eg',n:'Gewinnwachstum je Aktie, 5 Jahre',s:'Gewinnwachstum',why:'Stetig steigende Gewinne.',u:'%',hi:1,w:1,f:m=>pick(m,'epsGrowth5Y')},
- {k:'pe',n:'KGV (mit Live-Kurs)',s:'KGV',why:'Nicht zu viel für den Gewinn bezahlen.',u:'',hi:0,w:1,f:(m,p)=>{const e=eps(m);return e==null||!p?null:e>0?p/e:-1}},
- {k:'pb',n:'Kurs-Buchwert (mit Live-Kurs)',s:'KBV',why:'Preis im Verhältnis zum Buchwert je Aktie.',u:'',hi:0,w:1,f:(m,p)=>{const b=pick(m,'bookValuePerShareQuarterly','bookValuePerShareAnnual');return b>0&&p?p/b:pick(m,'pbQuarterly','pbAnnual')}}
+ {k:'loss',n:'Verlustjahre in den letzten 10 Jahren',s:'Verlustjahre',why:'Beständigkeit: ein gutes Geschäft verdient Jahr für Jahr Geld.',u:'',hi:0,w:2,fmt:(v,c)=>`${v} von ${ser(c,'eps').length}`,f:(m,p,c)=>{const a=ser(c,'eps');return a.length>=5?a.filter(x=>x.v<=0).length:null}},
+ {k:'roest',n:'Jahre mit hoher Eigenkapitalrendite (10 J.)',s:'ROE-Beständigkeit',why:'Hohe Rendite nicht nur in einem Glücksjahr, sondern dauerhaft (Ziel-ROE wie oben).',u:'%',hi:1,w:1,f:(m,p,c)=>{const a=ser(c,'roe');if(a.length<5)return null;const v=pctS(a);return v.filter(x=>x>=cfg.roe).length/v.length*100}},
+ {k:'cash',n:'Owner Earnings: freier Cashflow im Verhältnis zum Gewinn',s:'Cash-Qualität',why:'Buffett zählt das Geld, das wirklich übrig bleibt – nicht nur den Buchgewinn.',u:'%',hi:1,w:2,f:(m,p,c)=>{const e=eps(m);return c?.fcfps==null||!(e>0)?null:c.fcfps/e*100}},
+ {k:'bvg',n:'Wertzuwachs je Aktie (Buchwert, 5 J.)',s:'Wertzuwachs',why:'Ersatz für den 1-Dollar-Test: Schafft einbehaltener Gewinn neuen Wert je Aktie? (Aktienrückkäufe drücken den Wert.)',u:'%',hi:1,w:1,f:m=>pick(m,'bookValueShareGrowth5Y')},
+ {k:'pe',price:1,n:'KGV (mit Live-Kurs)',s:'KGV',why:'Nicht zu viel für den Gewinn bezahlen.',u:'',hi:0,w:1,f:(m,p)=>{const e=eps(m);return e==null||!p?null:e>0?p/e:-1}},
+ {k:'pb',price:1,n:'Kurs-Buchwert (mit Live-Kurs)',s:'KBV',why:'Preis im Verhältnis zum Buchwert je Aktie.',u:'',hi:0,w:1,f:(m,p)=>{const b=pick(m,'bookValuePerShareQuarterly','bookValuePerShareAnnual');return b>0&&p?p/b:pick(m,'pbQuarterly','pbAnnual')}}
 ];
-const nf=(v,d=2)=>v==null?'–':v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
-const fv=x=>x.v==null?'–':x.v<0&&!x.hi?'negativ':nf(x.v,x.u?1:2)+(x.u?' %':'');
+const nf=(v,d=2)=>v==null?'–':(Math.abs(v)<.5/10**d?0:v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const POS=['beat','beats','tops','surge','surges','soar','soars','jump','jumps','rally','rallies','record','upgrade','upgraded','upgrades','raises','raised','outperform','strong','growth','boost','boosts','wins','won','approval','approved','buyback','expands','expansion','partnership','exceeds','exceeded','bullish','gain','gains','rebound','rebounds','higher','hike','optimistic','breakthrough'];
+const NEG=['miss','misses','missed','plunge','plunges','slump','slumps','tumble','tumbles','drop','drops','falls','fall','downgrade','downgraded','downgrades','cut','cuts','lawsuit','sued','sues','probe','investigation','recall','fraud','warning','warns','layoff','layoffs','weak','weaker','loss','losses','decline','declines','bearish','fined','antitrust','scandal','bankruptcy','default','halt','halts','delay','delays','resigns','short seller','sell-off','selloff','slowdown','concern','concerns','lower'];
+const PR=POS.map(w=>new RegExp('\\b'+w+'\\b','gi')),NR=NEG.map(w=>new RegExp('\\b'+w+'\\b','gi'));
+function tone(t){let p=0,n=0;for(const r of PR)p+=(t.match(r)||[]).length;for(const r of NR)n+=(t.match(r)||[]).length;return p+n?(p-n)/(p+n):0}
+const lab=s=>s>0.2?'p':s<-0.2?'n':'';
+function newsSent(sym){
+ const it=cache[sym]?.n?.items||[],now=Date.now()/1000;let sw=0,ws=0,pos=0,neg=0;
+ for(const a of it){const age=(now-a.t)/86400;if(age>7)continue;const w=Math.exp(-age/3);sw+=a.s*w;ws+=w;if(lab(a.s)==='p')pos++;else if(lab(a.s)==='n')neg++}
+ return{s:ws?sw/ws*Math.min(1,(pos+neg)/5):0,pos,neg};
+}
+const fv=x=>x.v==null?'–':x.fmt?x.fmt(x.v,x.c):x.v<0&&!x.hi?'negativ':nf(x.v,x.u?1:2)+(x.u?' %':'');
 
+const QS=[
+ {k:'comp',n:'Verstehe ich das Geschäft?',why:'Kompetenzkreis: Investiere nur in das, was du erklären kannst. Ein „Nein“ schließt einen Kauf aus.'},
+ {k:'mgmt',n:'Vertraue ich dem Management?',why:'Ehrlich, rational, im Sinne der Aktionäre – etwa bei Rückkäufen und Übernahmen.'},
+ {k:'moat',n:'Hat es einen dauerhaften Burggraben?',why:'Marke, Netzwerk, Kostenvorteil oder Wechselkosten, die in 10 Jahren noch schützen.'}
+];
+const QV={y:1,u:.5,n:0};
 function evalS(sym){
  const c=cache[sym];if(!c||!c.m)return null;
  const m=c.m,p=live[sym]?.c??c.q?.c??null;
  let got=0,tot=0;
- const rows=CRIT.map(x=>{const v=x.f(m,p),t=cfg[x.k],ok=v!=null&&(x.hi?v>=t:v>=0&&v<=t);tot+=x.w;if(ok)got+=x.w;return{...x,v,t,ok}});
- const known=rows.filter(r=>r.v!=null).length,score=Math.round(got/tot*100);
- const e=eps(m),g=Math.max(0,Math.min(cfg.gcap,pick(m,'epsGrowth5Y')??0)),r=cfg.disc/100;
+ const rows=CRIT.map(x=>{const v=x.f(m,p,c),t=cfg[x.k],ok=v!=null&&(x.hi?v>=t:v>=0&&v<=t);tot+=x.w;if(ok)got+=x.w;return{...x,v,t,ok,c}});
+ let qg=0,qt=0;for(const x of rows)if(!x.price){qt+=x.w;if(x.ok)qg+=x.w}
+ const ans=qa[sym]||{},open=QS.filter(q=>!ans[q.k]).length;
+ for(const q of QS)if(ans[q.k]){tot+=2;got+=2*QV[ans[q.k]]}
+ const known=rows.filter(r=>r.v!=null).length,base=Math.round(got/tot*100),ns=newsSent(sym),adj=Math.round(ns.s*cfg.newsW),score=Math.max(0,Math.min(100,base+adj));
+ const e0=eps(m),e=c.fcfps!=null&&e0>0?(c.fcfps>0?Math.min(e0,c.fcfps):null):e0,g=Math.max(0,Math.min(cfg.gcap,pick(m,'epsGrowth5Y')??0)),r=cfg.disc/100;
  let iv=null;
  if(e>0){iv=0;for(let t=1;t<=10;t++)iv+=e*(1+g/100)**t/(1+r)**t;iv+=e*(1+g/100)**10*cfg.tpe/(1+r)**10}
  const mos=iv&&p?(iv-p)/iv*100:null;
  let v;
  if(known<5||!p)v='na';
+ else if(ans.comp==='n')v='avoid';
  else if(score>=cfg.score&&mos!=null&&mos>=cfg.mos)v='buy';
  else if(score>=cfg.score||(score>=50&&mos!=null&&mos>=cfg.mos))v='watch';
  else v='avoid';
- return{sym,name:c.prof?.name||sym,cur:c.prof?.currency||'',p,dp:live[sym]?.dp??c.q?.dp??null,rows,score,iv,mos,v,g,e};
+ return{sym,name:c.prof?.name||sym,cur:c.prof?.currency||'',p,dp:live[sym]?.dp??c.q?.dp??null,rows,score,base,adj,ns,iv,mos,v,g,e,ans,open,qual:Math.round(qg/qt*100)};
 }
 const VT={buy:'Kaufen',watch:'Beobachten',avoid:'Meiden',na:'Daten fehlen'};
 const RANK={buy:0,watch:1,avoid:2,na:3};
+const byRank=(a,b)=>RANK[a.v]-RANK[b.v]||(b.score+(b.mos??-99)/2)-(a.score+(a.mos??-99)/2);
 function reason(r){
  const ok=r.rows.filter(x=>x.ok).sort((a,b)=>b.w-a.w).slice(0,2).map(x=>`${x.s} ${fv(x)}`);
  const bad=r.rows.filter(x=>!x.ok&&x.v!=null).sort((a,b)=>b.w-a.w).slice(0,2).map(x=>`${x.s} ${fv(x)}`);
  let s=ok.length?'Stark: '+ok.join(', ')+'.':'';
  if(bad.length)s+=' Schwach: '+bad.join(', ')+'.';
+ if(r.ans.comp==='n')s=`Außerhalb deines Kompetenzkreises – Buffett würde nicht kaufen. `+s;
+ else if(r.open)s+=` ${r.open} von 3 Fragen zu Geschäft, Management und Burggraben noch offen.`;
+ if(r.ns.pos+r.ns.neg)s+=` Nachrichten (7 Tage): ${r.ns.pos} positiv, ${r.ns.neg} negativ.`;
  if(r.mos!=null)s+=r.mos>=0?` Kurs ${nf(r.mos,0)} % unter innerem Wert.`:` Kurs ${nf(-r.mos,0)} % über innerem Wert.`;
  return s.trim();
 }
 
 function render(){
- const all=list.map(evalS).filter(Boolean).sort((a,b)=>RANK[a.v]-RANK[b.v]||(b.score+(b.mos??-99)/2)-(a.score+(a.mos??-99)/2));
+ const all=list.map(evalS).filter(Boolean).sort(byRank);
+ $('#tL').textContent=`Meine Liste (${list.length}/${MAXL})`;
  const n=v=>all.filter(r=>r.v===v).length;
  $('#nBuy').textContent=n('buy');$('#nWatch').textContent=n('watch');$('#nAvoid').textContent=n('avoid');
  const best=all.find(r=>r.v==='buy');
- $('#headline').textContent=!all.length?'Kennzahlen werden geladen':best?`${n('buy')===1?'Eine Aktie':n('buy')+' Aktien'} erfüllt Buffetts Formel`:'Keine Aktie ist gerade günstig genug';
+ $('#headline').textContent=!all.length?'Kennzahlen werden geladen':best?n('buy')===1?'Eine Aktie erfüllt Buffetts Formel':`${n('buy')} Aktien erfüllen Buffetts Formel`:'Keine Aktie ist gerade günstig genug';
  $('#pick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · Marge ${nf(best.mos,0)} %</span><span class="small mut">${esc(reason(best))}</span>`
   :`<span class="mut small">Beste Kaufempfehlung</span><span class="big">Abwarten</span><span class="small mut">Kein Titel der Liste hat Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} %. Gute Firmen zum fairen Preis stehen unter „Beobachten“.</span>`;
  const rows=all.filter(r=>filter==='all'||r.v===filter);
  const loading=list.filter(s=>!cache[s]?.m);
- $('#tb').innerHTML=rows.map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="small mut">${esc(r.sym)}</span></td><td class="r num" id="p_${esc(r.sym).replace(/[^\w]/g,'_')}">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td></tr>`).join('')
-  +loading.map(s=>`<tr><td class="nm"><b>${esc(s)}</b><span class="small mut">lädt …</span></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')
+ $('#tb').innerHTML=rows.map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="small mut">${esc(r.sym)}${r.open?` · <span class="dn">${r.open} Fragen offen</span>`:''}</span></td><td class="r num" id="p_${esc(r.sym).replace(/[^\w]/g,'_')}">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}${r.adj?` <span class="small ${r.adj<0?'dn':'mut'}">${r.adj>0?'+':''}${r.adj} News</span>`:''}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td></tr>`).join('')
+  +loading.map(s=>`<tr><td class="nm"><b>${esc(s)}</b><span class="small ${err[s]?'dn':'mut'}">${err[s]?esc(err[s]):'lädt …'}</span></td><td></td><td></td><td></td><td></td><td>${err[s]?`<button data-rm="${esc(s)}">Entfernen</button>`:''}</td></tr>`).join('')
   +(!rows.length&&!loading.length?`<tr><td colspan="6" class="mut">Keine Aktie in dieser Gruppe.</td></tr>`:'');
  if(lastUpd)$('#upd').textContent='Zuletzt aktualisiert: '+lastUpd.toLocaleTimeString('de-DE');
+ renderTop();
  if(open&&$('#dlg').open)detail(open,true);
 }
 
@@ -220,41 +302,74 @@ function detail(sym,keep){
  const r=evalS(sym);if(!r)return;open=sym;
  $('#dT').textContent=r.name;
  $('#dB').innerHTML=`<p style="margin:0 0 14px"><span class="v ${r.v}">${VT[r.v]}</span> <span class="num">${nf(r.p)} ${esc(r.cur)}</span> <span class="num ${r.dp<0?'dn':''}">${r.dp==null?'':(r.dp>0?'+':'')+nf(r.dp)+' %'}</span></p>
-<div class="big3"><div><b>${r.score}</b><span>Buffett-Score</span></div><div><b>${r.iv==null?'–':nf(r.iv)}</b><span>Innerer Wert</span></div><div><b class="${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</b><span>Sicherheits­marge</span></div></div>
+<div class="big3"><div><b>${r.score}</b><span>Buffett-Score${r.adj?` (Kennzahlen ${r.base}, News ${r.adj>0?'+':''}${r.adj})`:''}</span></div><div><b>${r.iv==null?'–':nf(r.iv)}</b><span>Innerer Wert</span></div><div><b class="${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</b><span>Sicherheits­marge</span></div></div>
 <p>${esc(reason(r))}</p>
+<h3 style="font-size:20px;margin:18px 0 4px">Deine Einschätzung</h3>
+<p class="small mut" style="margin:0 0 6px">Buffetts Grundsätze, die keine Zahl messen kann. Unbeantwortet zählen sie nicht.</p>
+${QS.map(q=>`<div class="qq"><div><b>${q.n}</b><br><span class="small mut">${q.why}</span></div><div class="qb">${[['y','Ja'],['u','Unsicher'],['n','Nein']].map(([v,l])=>`<button data-q="${q.k}:${v}" aria-pressed="${r.ans[q.k]===v}">${l}</button>`).join('')}</div></div>`).join('')}
+<h3 style="font-size:20px;margin:22px 0 4px">Kennzahlen</h3>
 <table class="cr stack"><thead><tr><th>Kennzahl</th><th class="r">Wert</th><th class="r">Ziel</th><th class="r">Erfüllt</th></tr></thead><tbody>
 ${r.rows.map(x=>`<tr><td><b>${esc(x.n)}</b><br><span class="small mut">${esc(x.why)}</span></td><td class="r num">${fv(x)}</td><td class="r num">${x.hi?'≥':'≤'} ${nf(x.t,x.u?0:1)}${x.u?' %':''}</td><td class="r ${x.ok?'ok':'no'}">${x.v==null?'<span class="mut">–</span>':x.ok?'✓ ja':'✗ nein'}</td></tr>`).join('')}
 </tbody></table>
-<p class="small mut">Innerer Wert aus Gewinn je Aktie ${nf(r.e)} und Wachstum ${nf(r.g,1)} % p. a. Bei ADRs kann die Berichtswährung von der Kurswährung abweichen.</p>
-<div class="row"><button id="dRef">Kennzahlen neu laden</button><button id="dRm">Von Liste entfernen</button></div>`;
+<h3 style="font-size:20px;margin:22px 0 4px">Nachrichten der letzten 7 Tage</h3>
+${(cache[sym]?.n?.items||[]).slice(0,10).map(a=>`<div class="nw"><span class="tg ${lab(a.s)}">${{p:'positiv',n:'negativ'}[lab(a.s)]||'neutral'}</span><div>${a.u?`<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.h)}</a>`:esc(a.h)}<br><span class="small mut">${esc(a.src)} · ${new Date(a.t*1000).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></div></div>`).join('')||'<p class="mut">Keine Meldungen gefunden. Für Börsen außerhalb Nordamerikas liefert das Gratis-Paket keine Nachrichten.</p>'}
+<p class="small mut">Innerer Wert aus Owner Earnings je Aktie ${nf(r.e)} (kleinerer Wert aus Gewinn und freiem Cashflow) und Wachstum ${nf(r.g,1)} % p. a. Bei ADRs kann die Berichtswährung von der Kurswährung abweichen.</p>
+<div class="row"><button id="dRef">Kennzahlen neu laden</button>${list.includes(sym)?'<button id="dRm">Von Liste entfernen</button>':'<button id="dAdd" class="pri">Auf meine Liste</button>'}</div>`;
  if(!keep)$('#dlg').showModal();
- $('#dRm').onclick=()=>{list=list.filter(s=>s!==sym);ls.set('br_list',list);unsub(sym);$('#dlg').close();open=null;render()};
+ if($('#dRm'))$('#dRm').onclick=()=>{list=list.filter(s=>s!==sym);ls.set('br_list',list);unsub(sym);$('#dlg').close();open=null;render()};
+ if($('#dAdd'))$('#dAdd').onclick=()=>{addSym(sym);detail(sym,true)};
  $('#dRef').onclick=()=>key?load(sym,true):null;
 }
 
 /* ---------- Daten ---------- */
 const API='https://finnhub.io/api/v1';
-let chain=Promise.resolve();
+const Q=[];let pumping=false;
 const call=p=>fetch(`${API}${p}${p.includes('?')?'&':'?'}token=${encodeURIComponent(key)}`).then(r=>{if(r.status===429)throw Error('Abruflimit erreicht – kurz warten');if(r.status===401||r.status===403)throw Error('Schlüssel ungültig oder Daten nicht im kostenlosen Paket');if(!r.ok)throw Error('Fehler '+r.status);return r.json()});
-function api(p){const x=chain.then(()=>call(p));chain=x.catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,1100)));return x}
+function api(p,pri=0){return new Promise((res,rej)=>{let i=Q.findIndex(t=>t.pri>pri);if(i<0)i=Q.length;Q.splice(i,0,{p,pri,res,rej});pump()})}
+async function pump(){if(pumping)return;pumping=true;while(Q.length){const t=Q.shift();try{t.res(await call(t.p))}catch(e){t.rej(e);if(/Abruflimit/.test(e.message))await sleep(15000)}await sleep(1100)}pumping=false}
+const KEEP=['roe5Y','roeTTM','roeRfy','netProfitMarginTTM','netProfitMarginAnnual','netProfitMargin5Y','grossMarginTTM','grossMarginAnnual','grossMargin5Y','totalDebt/totalEquityAnnual','totalDebt/totalEquityQuarterly','currentRatioAnnual','currentRatioQuarterly','epsGrowth5Y','epsTTM','epsBasicExclExtraItemsTTM','epsExclExtraItemsTTM','epsInclExtraItemsTTM','epsAnnual','bookValuePerShareQuarterly','bookValuePerShareAnnual','pbQuarterly','pbAnnual','bookValueShareGrowth5Y','pfcfShareTTM','pfcfShareAnnual','marketCapitalization'];
+const trim=m=>{const o={};for(const k of KEEP)if(typeof m?.[k]==='number')o[k]=m[k];return o};
+for(const c of Object.values(cache)){if(c.m)c.m=trim(c.m);if(c.prof)c.prof={name:c.prof.name,currency:c.prof.currency}}
+async function fetchMetrics(sym,pri){
+ const c=cache[sym]||(cache[sym]={});
+ const m=await api(`/stock/metric?symbol=${enc(sym)}&metric=all`,pri);c.m=trim(m?.metric);
+ const an=m?.series?.annual||{},tr=a=>(Array.isArray(a)?a:[]).slice(0,10).map(x=>({p:x.period,v:x.v}));
+ c.ser={eps:tr(an.eps),roe:tr(an.roe)};c.fcfps=undefined;c.at=Date.now();
+}
+async function fetchQuote(sym,pri){
+ const c=cache[sym]||(cache[sym]={});
+ if(!c.prof?.name){const pr=await api(`/stock/profile2?symbol=${enc(sym)}`,pri)||{};c.prof={name:pr.name||sym,currency:pr.currency||''}}
+ const q=await api(`/quote?symbol=${enc(sym)}`,pri);
+ if(q&&q.c){c.q={c:q.c,dp:q.dp,pc:q.pc,t:Date.now()};live[sym]={c:q.c,dp:q.dp,pc:q.pc};const pf=pick(c.m,'pfcfShareTTM','pfcfShareAnnual');if(c.fcfps===undefined)c.fcfps=pf?q.c/pf:null}
+}
 const enc=encodeURIComponent;
 async function load(sym,force){
  const c=cache[sym]||{};
  try{
-  if(force||!c.m||Date.now()-(c.at||0)>864e5){
-   const m=await api(`/stock/metric?symbol=${enc(sym)}&metric=all`);c.m=m?.metric||{};
-   c.prof=await api(`/stock/profile2?symbol=${enc(sym)}`)||{};c.at=Date.now();
-  }
-  const q=await api(`/quote?symbol=${enc(sym)}`);
-  if(q&&q.c){c.q=q;live[sym]={c:q.c,dp:q.dp,pc:q.pc}}
-  cache[sym]=c;ls.set('br_cache',cache);lastUpd=new Date();
- }catch(e){setStat('',e instanceof TypeError?'Keine Verbindung zu Finnhub – App online öffnen':e.message)}
+  if(force||!c.m||!c.ser||Date.now()-(c.at||0)>864e5){cache[sym]=c;if(force)c.prof=null;await fetchMetrics(sym,0)}
+  await fetchQuote(sym,0);
+  if(!c.n||Date.now()-c.n.at>36e5)await loadNews(sym);
+  ls.set('br_cache',cache);lastUpd=new Date();
+ }catch(e){const msg=e instanceof TypeError?'Keine Verbindung zu Finnhub – App online öffnen':e.message;if(!c.m)err[sym]=msg;setStat('',msg)}
  render();
 }
+const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+async function loadNews(sym,pri=0){
+ const c=cache[sym];if(!c)return;
+ try{const a=await api(`/company-news?symbol=${enc(sym)}&from=${ymd(new Date(Date.now()-7*864e5))}&to=${ymd(new Date())}`,pri);
+  c.n={at:Date.now(),items:(Array.isArray(a)?a:[]).sort((x,y)=>y.datetime-x.datetime).slice(0,30).map(x=>({h:String(x.headline||''),u:/^https?:\/\//.test(x.url||'')?x.url:'',t:x.datetime,src:String(x.source||''),s:tone(`${x.headline} ${x.headline} ${x.summary||''}`)}))};
+ }catch(e){}
+}
+let polling=false,lastPoll=0;
 async function pollQuotes(){
- if(!key)return;
- for(const s of list){try{const q=await api(`/quote?symbol=${enc(s)}`);if(q&&q.c){live[s]={c:q.c,dp:q.dp,pc:q.pc};if(cache[s])cache[s].q=q}}catch(e){}}
+ if(!key||polling)return;
+ if(list.length>20&&ws?.readyState===1&&Date.now()-lastPoll<3e5)return;
+ polling=true;lastPoll=Date.now();
+ try{
+ for(const s of list){try{const q=await api(`/quote?symbol=${enc(s)}`);if(q&&q.c){live[s]={c:q.c,dp:q.dp,pc:q.pc};if(cache[s])cache[s].q={c:q.c,dp:q.dp,pc:q.pc,t:Date.now()}}}catch(e){}}
+ for(const s of list.filter(s=>cache[s]?.m&&(!cache[s].n||Date.now()-cache[s].n.at>36e5)).slice(0,5))await loadNews(s);
  lastUpd=new Date();ls.set('br_cache',cache);render();
+ }finally{polling=false}
 }
 function setStat(cls,t){$('#dot').className=cls;$('#statT').textContent=t}
 function sub(s){try{ws?.readyState===1&&ws.send(JSON.stringify({type:'subscribe',symbol:s}))}catch(e){}}
@@ -269,10 +384,66 @@ function connect(){
  ws.onclose=()=>{setStat('','Kurse alle 60 s');setTimeout(connect,20000)};
 }
 
+/* ---------- Weltweite Suche ---------- */
+const UNI=`AAPL MSFT NVDA AMZN GOOGL META BRK.B AVGO TSLA LLY JPM V UNH XOM MA JNJ PG HD COST ABBV MRK CVX KO PEP WMT BAC ADBE CRM NFLX ORCL TMO ACN MCD CSCO ABT LIN DHR WFC TXN DIS AMD PM INTU VZ CMCSA NEE IBM AMGN QCOM CAT HON UNP GE SPGI LOW BA AMAT ISRG RTX GS NOW BKNG ELV PFE T PLD SYK MS BLK MDT DE TJX LMT ADP VRTX SCHW CB MMC ADI GILD LRCX AXP C MO CI MDLZ REGN BMY SO DUK ZTS PGR CME SBUX ETN EOG ICE SHW CL BSX KLAC SNPS CDNS MCO ITW APH ORLY AZO MSI ROP HCA AON TGT NOC GD CTAS FDX MCK EMR PSX MPC VLO WM ECL APD NKE MMM CSX NSC USB PNC TFC MET AFL AIG TRV ALL HUM CVS KMB GIS HSY KHC MNST KDP STZ EL CLX CHD ADM SYY KR DG ROST YUM CMG DPZ LULU TSCO POOL WSM BBY EBAY PYPL FI FIS IDXX MTD WAT A IQV RMD EW DXCM ALGN BDX BAX STE CAH COR PAYX CPRT FAST ODFL CHRW EXPD JBHT UPS GWW SNA PH DOV ROK AME XYL TT CARR OTIS JCI PCAR CMI MU INTC HPQ DELL ANET FTNT PANW CRWD ADSK MSCI FICO VRSK EA TTWO COF SYF BK STT NTRS TROW AMP RJF NDAQ CBOE BRO AJG WTW NVR PHM DHI LEN MAR HLT COP OXY SLB HAL DVN FANG NUE FCX NEM DOW DD PPG VMC MLM TSM ASML NVO SAP TM SONY UL BUD DEO AZN GSK NVS SNY HSBC SHEL BP TTE EQNR RIO BHP VALE BABA PDD JD BIDU NTES TCOM INFY WIT HDB IBN MUFG SMFG HMC RELX LYG BCS ING SAN BBVA DB CNI CP ENB TD RY BMO BNS SHOP TRI BN ABEV ITUB NU MELI SE CPNG ARM SPOT LOGI CHKP ERIC NOK PHG STLA RACE FMX KOF`.split(' ');
+const fresh=(t,ms)=>t&&Date.now()-t<ms;
+function nextJob(){
+ const cand=UNI.filter(s=>cache[s]?.m&&!inflight.has(s)).map(evalS).filter(r=>r&&r.qual>=60).sort((a,b)=>b.qual-a.qual).slice(0,60);
+ const noQ=cand.find(r=>!cache[r.sym].q);
+ if(noQ)return[noQ.sym,()=>fetchQuote(noQ.sym,5)];
+ const todo=UNI.find(s=>!inflight.has(s)&&!fresh(cache[s]?.at,864e5));
+ if(todo)return[todo,()=>fetchMetrics(todo,5)];
+ const old=cand.filter(r=>!fresh(cache[r.sym].q?.t,3e5)&&!list.includes(r.sym)).sort((a,b)=>(cache[a.sym].q?.t||0)-(cache[b.sym].q?.t||0))[0];
+ if(old)return[old.sym,()=>fetchQuote(old.sym,5)];
+ const nw=cand.filter(r=>r.v==='buy'&&!fresh(cache[r.sym].n?.at,36e5)).slice(0,10)[0];
+ if(nw)return[nw.sym,()=>loadNews(nw.sym,5)];
+ return null;
+}
+async function scanner(){
+ for(;;){
+  if(key&&Q.filter(t=>t.pri>=5).length<2){
+   const j=nextJob();
+   if(j){const[s,f]=j;inflight.add(s);f().catch(e=>{if(e instanceof TypeError||/Abruflimit/.test(e.message))return;const c=cache[s]||(cache[s]={});if(!c.at)c.at=Date.now()}).finally(()=>{inflight.delete(s);dirty=true})}
+   else await sleep(15000);
+  }
+  await sleep(500);
+ }
+}
+function renderTop(){
+ if(page!=='top')return;
+ if(!key){$('#tHead').textContent='Braucht deinen Finnhub-Schlüssel';$('#tSub').textContent='Mit Beispieldaten gibt es keine weltweite Suche. Trag den Schlüssel in den Einstellungen ein.';$('#tb2').innerHTML='';return}
+ const done=UNI.filter(s=>fresh(cache[s]?.at,864e5)).length,pct=Math.round(done/UNI.length*100);
+ const all=UNI.map(evalS).filter(r=>r&&r.p&&(r.v==='buy'||r.v==='watch')).sort(byRank).slice(0,30);
+ const nb=all.filter(r=>r.v==='buy').length,best=all.find(r=>r.v==='buy');
+ $('#tHead').textContent=nb?`${nb} Aktie${nb>1?'n':''} weltweit ${nb>1?'erfüllen':'erfüllt'} Buffetts Formel`:done<UNI.length?'Suche läuft – noch keine Kaufempfehlung':'Weltweit ist gerade keine Aktie günstig genug';
+ $('#tSub').textContent=`Kaufen: ${nb} · Beobachten: ${all.length-nb}`;
+ $('#tProg').style.width=pct+'%';
+ $('#tProgT').textContent=done<UNI.length?`Geprüft: ${done} von ${UNI.length} Aktien – beim ersten Mal etwa 15–20 Minuten. App dafür offen lassen.`:`Alle ${UNI.length} Aktien geprüft. Kurse der Kandidaten werden alle paar Minuten erneuert, Kennzahlen täglich.`;
+ $('#tPick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · Marge ${nf(best.mos,0)} %</span><span class="small mut">${esc(reason(best))}</span>`:`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">Abwarten</span><span class="small mut">Sobald eine Aktie Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} % erreicht, erscheint sie hier automatisch.</span>`;
+ const now=new Set(all.map(r=>r.sym));
+ $('#tb2').innerHTML=all.map((r,i)=>`<tr data-s="${esc(r.sym)}" class="${prevTop.size&&!prevTop.has(r.sym)?'flash':''}"><td class="rk">${i+1}</td><td class="nm"><b>${esc(r.name)}</b><span class="small mut">${esc(r.sym)}</span></td><td class="r num">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td><td>${list.includes(r.sym)?'<span class="small mut">auf Liste</span>':`<button class="add" data-add2="${esc(r.sym)}">+ Liste</button>`}</td></tr>`).join('')||`<tr><td colspan="8" class="mut">${done?'Noch keine Aktie erfüllt die Regeln. Die Suche läuft weiter.':'Suche startet …'}</td></tr>`;
+ prevTop=now;
+}
+function addSym(s){
+ if(list.includes(s))return true;
+ if(list.length>=MAXL){alertMsg(`Deine Liste ist voll (${MAXL} Aktien). Entferne zuerst eine.`);return false}
+ list.push(s);ls.set('br_list',list);sub(s);render();load(s);return true;
+}
+function alertMsg(t){setStat('',t)}
+function route(){page=location.hash==='#top'?'top':'liste';$('#pgList').hidden=page!=='liste';$('#pgTop').hidden=page!=='top';$('#tL').setAttribute('aria-current',page==='liste'?'page':'false');$('#tT').setAttribute('aria-current',page==='top'?'page':'false');render()}
+addEventListener('hashchange',route);
+$('#tb2').onclick=e=>{const a=e.target.closest('[data-add2]')?.dataset.add2;if(a){addSym(a);return}const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
+
 /* ---------- Beispieldaten (nur ohne Schlüssel) ---------- */
 const DEMO={AAPL:['Apple',240,238,6.6,4.4,150,24,46,1.5,0.9,15,'USD'],KO:['Coca-Cola',70,70.4,2.5,6,40,23,60,1.6,1.1,6,'USD'],AXP:['American Express',300,297,14,42,32,15,null,1.9,null,14,'USD'],BAC:['Bank of America',46,46.3,3.6,37,10,26,null,1.1,null,5,'USD'],MCO:["Moody's",480,476,11.5,20,55,29,72,2,1.6,9,'USD'],CVX:['Chevron',150,151,9,85,11,9,37,0.17,1.1,12,'USD'],GOOGL:['Alphabet',180,177,9.5,26,30,30,58,0.08,1.9,28,'USD']};
 function demo(){
  for(const[s,a]of Object.entries(DEMO)){cache[s]={prof:{name:a[0],currency:a[11]},m:{epsTTM:a[3],bookValuePerShareQuarterly:a[4],roe5Y:a[5],netProfitMarginTTM:a[6],grossMarginTTM:a[7],'totalDebt/totalEquityAnnual':a[8],currentRatioAnnual:a[9],epsGrowth5Y:a[10]},q:{c:a[1],pc:a[2],dp:(a[1]-a[2])/a[2]*100}};live[s]={c:a[1],pc:a[2],dp:(a[1]-a[2])/a[2]*100}}
+ const t=Date.now()/1000,dn=(h,ago)=>({h,u:'',t:t-ago*3600,src:'Beispielmeldung',s:tone(h+' '+h)});
+ cache.GOOGL.n={at:Date.now(),items:[dn('Sample: company beats revenue estimates as cloud growth surges',3),dn('Sample: analysts upgrade shares on strong demand',20),dn('Sample: regulators open antitrust probe',50)]};
+ cache.AAPL.n={at:Date.now(),items:[dn('Sample: analysts warn of weak demand, shares drop',5),dn('Sample: supplier cuts forecast',30),dn('Sample: company announces record buyback',60)]};
+ const EX={AAPL:[7,-5,0],KO:[2.2,3,0],AXP:[null,9,0],BAC:[null,6,0],MCO:[12,4,0],CVX:[9.5,2,1],GOOGL:[8.5,15,0]};
+ for(const[s,[f,b,l]]of Object.entries(EX)){const c=cache[s],e=c.m.epsTTM,r=c.m.roe5Y;c.fcfps=f;c.m.bookValueShareGrowth5Y=b;c.ser={eps:Array.from({length:10},(_,i)=>({v:i===5&&l?-1:+(e/(1.06**i)).toFixed(2)})),roe:Array.from({length:10},(_,i)=>({v:r*(i%3?1:.8)}))}}
+ qa={GOOGL:{comp:'y',mgmt:'y',moat:'y'},AAPL:{comp:'y'}};
  list=Object.keys(DEMO);setStat('live','Beispieldaten');$('#demo').style.display='block';lastUpd=new Date();
 }
 
@@ -281,15 +452,16 @@ $('#sf').onsubmit=async e=>{
  e.preventDefault();const q=$('#q').value.trim();if(!q)return;
  if(!key){$('#res').innerHTML='<div><span>Für die Suche brauchst du einen Finnhub-Schlüssel (Einstellungen).</span></div>';return}
  $('#res').innerHTML='<div><span class="mut">Suche …</span></div>';
- try{const d=await call(`/search?q=${enc(q)}`);const r=(d.result||[]).filter(x=>!x.type||/Common|ADR|ETP|ETF/i.test(x.type)).slice(0,8);
-  $('#res').innerHTML=r.length?r.map(x=>`<div><span><b>${esc(x.displaySymbol||x.symbol)}</b> <span class="mut">${esc(x.description)}</span></span><button data-add="${esc(x.symbol)}">${list.includes(x.symbol)?'Auf Liste':'Hinzufügen'}</button></div>`).join(''):'<div><span class="mut">Nichts gefunden.</span></div>';
+ try{const d=await call(`/search?q=${enc(q)}`);const r=(d.result||[]).sort((a,b)=>a.symbol.includes('.')-b.symbol.includes('.')).slice(0,10);
+  $('#res').innerHTML=r.length?r.map(x=>`<div><span><b>${esc(x.displaySymbol||x.symbol)}</b> <span class="mut">${esc(x.description)}${x.symbol.includes('.')?' · Auslandsbörse, im Gratis-Paket oft ohne Daten':' · US-Börse'}</span></span><button data-add="${esc(x.symbol)}">${list.includes(x.symbol)?'Auf Liste':'Hinzufügen'}</button></div>`).join(''):'<div><span class="mut">Nichts gefunden. Versuche den Firmennamen (z. B. „ASML“) – europäische Aktien findest du oft über ihr US-Kürzel.</span></div>';
  }catch(err){$('#res').innerHTML=`<div><span>${esc(err.message)}</span></div>`}
 };
-$('#res').onclick=e=>{const s=e.target.closest('[data-add]')?.dataset.add;if(!s||list.includes(s))return;list.push(s);ls.set('br_list',list);e.target.textContent='Auf Liste';sub(s);render();load(s)};
+$('#res').onclick=e=>{const s=e.target.closest('[data-add]')?.dataset.add;if(!s||list.includes(s))return;if(addSym(s))e.target.textContent='Auf Liste';else e.target.textContent='Liste voll'};
 
 /* ---------- Bedienung ---------- */
-$('#tb').onclick=e=>{const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
+$('#tb').onclick=e=>{const rm=e.target.closest('[data-rm]')?.dataset.rm;if(rm){list=list.filter(x=>x!==rm);delete err[rm];ls.set('br_list',list);unsub(rm);render();return}const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;for(const x of $('#chips').children)x.setAttribute('aria-pressed',x===b);render()};
+$('#dB').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!open)return;const[k,v]=b.dataset.q.split(':');const a=qa[open]||(qa[open]={});a[k]=a[k]===v?undefined:v;ls.set('br_qa',qa);render()});
 $('#dX').onclick=()=>{$('#dlg').close();open=null};
 function fillSettings(){
  $('#key').value=key;
@@ -308,13 +480,13 @@ $('#sSave').onclick=()=>{
 };
 function explain(){
  $('#crit').innerHTML=CRIT.map(x=>`<li><b>${esc(x.n)}</b> ${x.hi?'≥':'≤'} ${nf(cfg[x.k],x.u?0:1)}${x.u?' %':''} <span class="mut">(Gewicht ${x.w})</span> – ${esc(x.why)}</li>`).join('');
- $('#tpeT').textContent=cfg.tpe;$('#discT').textContent=cfg.disc;$('#scT').textContent=cfg.score;$('#mosT').textContent=cfg.mos;
+ $('#tpeT').textContent=cfg.tpe;$('#discT').textContent=cfg.disc;$('#scT').textContent=cfg.score;$('#mosT').textContent=cfg.mos;$('#nwT').textContent=cfg.newsW;
 }
 
 /* ---------- Start ---------- */
-explain();
+explain();route();
 if(!key){demo();render();setInterval(()=>{for(const s of list){const L=live[s];L.c=+(L.c*(1+(Math.random()-.5)*.002)).toFixed(2);L.dp=(L.c-L.pc)/L.pc*100}dirty=true},3000)}
-else{setStat('','Verbinde …');render();(async()=>{for(const s of list)await load(s);connect()})();setInterval(pollQuotes,60000)}
+else{setStat('','Verbinde …');render();(async()=>{for(const s of list)await load(s);connect()})();setInterval(pollQuotes,60000);scanner();setInterval(()=>ls.set('br_cache',cache),30000)}
 setInterval(()=>{if(dirty){dirty=false;render()}},1000);
 }
 </script>
