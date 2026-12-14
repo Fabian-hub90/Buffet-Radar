@@ -55,7 +55,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 :root[data-theme=dark] .hero h2{color:var(--ink)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h2{color:var(--ink)}}
 .pick{background:linear-gradient(160deg,var(--forest),#2f6b3a);color:#eef4e2;border-radius:18px;box-shadow:0 6px 20px rgb(36 80 47/.18);padding:20px;display:grid;gap:6px}
 .pick .big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1}
-.pick .mut{color:rgb(238 244 226/.75)}
+.pick .mut{color:rgb(238 244 226/.75)}.pick .num{white-space:normal}
 .kf{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
 .kf b{display:block;font-size:40px;line-height:1;font-weight:800}
 .kf span{font-size:13px;color:var(--mut)}
@@ -65,10 +65,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </style>
 <style>
 .tabs{display:flex;gap:6px;margin-top:14px}
+.strat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.strat button{min-height:36px;border-radius:999px;border-color:var(--line);color:var(--ink);font-size:14px;padding:0 12px}.strat button[aria-pressed=true]{background:var(--forest);color:#eef4e2;border-color:var(--forest)}
 .tabs a{font-size:15px;flex:1;text-align:center;padding:11px 8px;border-radius:999px;background:var(--pan);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;min-height:44px}
 .tabs a[aria-current=page]{background:var(--grn);color:var(--on);border-color:var(--grn)}
 </style>
-<nav class="tabs"><a href="#liste" id="tL">Liste</a><a href="#top" id="tT">Weltweit</a><a href="#depot" id="tD">Depot</a></nav>
+<nav class="tabs"><a href="#liste" id="tL">Liste</a><a href="#top" id="tT">Weltweit</a><a href="#plan" id="tP">Plan</a></nav>
+<div class="strat" id="strat" role="group" aria-label="Strategie"><span class="small mut">Strategie</span><button data-st="b" aria-pressed="true">Buffett · Value</button><button data-st="m" aria-pressed="false">Mayer-Stil · Qualität + Trend</button></div>
 <div id="pgList">
 <div id="demo">Beispieldaten – zum Ausprobieren. Trage deinen kostenlosen Finnhub-Schlüssel ein, dann kommen echte Kurse und Kennzahlen.<button id="demoB">Schlüssel eintragen</button></div>
 <section class="hero">
@@ -106,7 +108,7 @@ td.r,th.r{text-align:right}
 <section>
 <h2 style="font-size:28px">Beobachtungsliste</h2>
 <div class="chips" id="chips"><button data-f="all" aria-pressed="true">Alle</button><button data-f="buy" aria-pressed="false">Kaufen</button><button data-f="watch" aria-pressed="false">Beobachten</button><button data-f="avoid" aria-pressed="false">Meiden</button></div>
-<table class="stack"><thead><tr><th>Aktie</th><th class="r">Kurs</th><th class="r">Heute</th><th>Buffett-Score</th><th class="r">Sicherheitsmarge</th><th>Urteil</th></tr></thead><tbody id="tb"></tbody></table>
+<table class="stack"><thead><tr><th>Aktie</th><th class="r">Kurs</th><th class="r">Heute</th><th>Score</th><th class="r" data-mos>Sicherheitsmarge</th><th>Urteil</th></tr></thead><tbody id="tb"></tbody></table>
 <p class="small mut" id="upd"></p>
 </section>
 </div>
@@ -116,18 +118,28 @@ td.r,th.r{text-align:right}
 .rk{font-size:22px;font-weight:800;width:1.6em;color:var(--grn)}
 .add{min-height:36px;border-radius:999px;padding:0 12px;font-size:14px}
 </style>
-<div id="pgDepot" hidden>
+<div id="pgDepot" hidden></div>
+<div id="pgPlan" hidden>
 <section class="hero">
-<div><p class="mut" style="margin:0">Depotwert</p><h2 id="dVal" class="num">–</h2>
-<p id="dPL" class="num" style="font-size:20px;font-weight:700;margin:6px 0 0"></p>
-<div class="kf"><div><b id="nAdd2">–</b><span>Nachkaufen</span></div><div><b id="nHold2">–</b><span>Halten</span></div><div><b id="nSell2">–</b><span>Verkaufen prüfen</span></div></div></div>
-<div class="pick" id="dPick"><span class="mut small">Depot-Score nach Buffett</span><span class="big">–</span></div>
+<div><p class="mut" style="margin:0">Dein Sparplan für diesen Monat</p><h2 id="plSum">–</h2><p class="mut" id="plSub" style="margin:8px 0 0"></p></div>
+<div class="pick" id="plPick"><span class="mut small">So entsteht der Vorschlag</span><span class="small">Nur Aktien mit „Kaufen“ in der gewählten Strategie. Mehr Geld bekommen hoher Score, breiter Burggraben und Aktien, die auch in der anderen Strategie „Kaufen“ haben. Höchstens 25 % pro Aktie, höchstens 3 Aktien pro Branche.</span></div>
+</section>
+<section class="plset">
+<label>Betrag pro Monat (€)<input id="plAmt" type="number" inputmode="decimal" min="0" step="50"></label>
+<label>Davon in einen Welt-ETF (%)<input id="plEtf" type="number" inputmode="numeric" min="0" max="100" step="5"></label>
+<label>Höchstens Aktien<input id="plN" type="number" inputmode="numeric" min="1" max="25"></label>
+<label>Aktien aus<select id="plSrc"><option value="list">meiner Liste</option><option value="world">Weltweit Top</option><option value="both">beidem</option></select></label>
 </section>
 <section>
-<h2 style="font-size:28px">Positionen</h2>
-<table class="stack"><thead><tr><th>Aktie</th><th class="r">Stück</th><th class="r">Einstand</th><th class="r">Kurs</th><th class="r">Wert</th><th class="r">Gewinn/Verlust</th><th>Signal</th></tr></thead><tbody id="tb3"></tbody></table>
-<form class="srch" id="df"><input id="dq" placeholder="Kürzel, z. B. KO" autocomplete="off" autocapitalize="characters" aria-label="Position hinzufügen"><button class="pri">Position hinzufügen</button></form>
-<p class="small mut">Verkaufssignale nach Buffett: Er verkauft selten – nur wenn sich das Geschäft verschlechtert (Score unter <span id="ssT"></span>), die Aktie stark überbewertet ist (Kurs mehr als <span id="soT"></span> % über dem inneren Wert) oder er sich geirrt hat (deine Einschätzung „Nein“ bei Geschäft oder Burggraben). Beträge in Kurswährung, meist USD. Eine mechanische Regel, keine Anlageberatung.</p>
+<h2 style="font-size:28px">Verteilung</h2>
+<table class="stack"><thead><tr><th>Aktie</th><th>Branche</th><th class="r">Betrag</th><th class="r">Anteil</th><th>Warum</th></tr></thead><tbody id="tb4"></tbody></table>
+<h2 style="font-size:28px;margin-top:30px">Branchen-Check</h2>
+<p class="small mut" style="margin:4px 0 12px">Steckt zu viel Geld in einer Branche, trifft ein Einbruch dort gleich einen großen Teil. Ab 40 % warnt die App.</p>
+<div class="secg"><div><h3>Im Sparplan</h3><div id="secP"></div></div><div><h3>In deiner Liste</h3><div id="secL"></div></div></div>
+<h2 style="font-size:28px;margin-top:30px">Doppelt stark</h2>
+<p class="small mut" style="margin:4px 0 12px">Buffett kauft gute Firmen günstig, der Mayer-Stil starke Firmen im Aufwärtstrend. Ganz oben stehen Aktien, die bei beiden „Kaufen“ haben.</p>
+<table class="stack"><thead><tr><th>Aktie</th><th>Buffett</th><th>Mayer-Stil</th><th>Burggraben</th></tr></thead><tbody id="tb5"></tbody></table>
+<p class="small mut">Ein rechnerischer Vorschlag nach festen Regeln, keine Anlageberatung. Beträge in Euro; die meisten Aktien notieren in US-Dollar, der Wechselkurs schwankt mit. Prüfe jede Aktie selbst, bevor du einen Sparplan anlegst.</p>
 </section>
 </div>
 <div id="pgTop" hidden>
@@ -139,9 +151,9 @@ td.r,th.r{text-align:right}
 <div class="pick" id="tPick"><span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">–</span></div>
 </section>
 <section>
-<h2 style="font-size:28px">Rangliste nach Buffett-Regeln</h2>
+<h2 style="font-size:28px" id="rlT">Rangliste</h2>
 <p class="small mut" style="margin:6px 0 10px">Ordnet sich bei jeder Kursänderung neu. Neu aufgestiegene Aktien leuchten kurz auf.</p>
-<table class="stack"><thead><tr><th>Platz</th><th>Aktie</th><th class="r">Kurs</th><th class="r">Heute</th><th>Buffett-Score</th><th class="r">Sicherheitsmarge</th><th>Urteil</th><th></th></tr></thead><tbody id="tb2"></tbody></table>
+<table class="stack"><thead><tr><th>Platz</th><th>Aktie</th><th class="r">Kurs</th><th class="r">Heute</th><th>Score</th><th class="r" data-mos>Sicherheitsmarge</th><th>Urteil</th><th></th></tr></thead><tbody id="tb2"></tbody></table>
 <p class="small mut">Durchsucht rund 300 große Aktien, die an US-Börsen gehandelt werden – US-Konzerne und Weltkonzerne aus Europa, Asien und Amerika. Mehr gibt der kostenlose Finnhub-Schlüssel nicht her. Die Suche läuft, solange die App geöffnet ist; Ergebnisse bleiben gespeichert. Fragen zu Geschäft, Management und Burggraben zählen erst, wenn du sie beantwortest.</p>
 </section>
 </div>
@@ -154,13 +166,25 @@ td.r,th.r{text-align:right}
 @media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="how">
-<div><h2>So entsteht die Empfehlung</h2>
+<div id="howB"><h2>So entsteht die Empfehlung</h2>
 <ol id="crit"></ol>
 <p><b>Deine Einschätzung:</b> Pro Aktie beantwortest du drei Fragen – Kompetenzkreis, Management, Burggraben. „Ja“ zählt voll, „Unsicher“ halb, „Nein“ gar nicht. Wer das Geschäft nicht versteht, kauft nicht: Dann heißt das Urteil immer „Meiden“.</p>
-<p><b>Innerer Wert:</b> Die Owner Earnings je Aktie (der kleinere Wert aus Gewinn und freiem Cashflow) wachsen 10 Jahre mit dem 5-Jahres-Wachstum (gedeckelt), alle Erträge plus Endwert (KGV <span id="tpeT"></span>) werden mit <span id="discT"></span> % pro Jahr abgezinst. <b>Sicherheitsmarge</b> = Abstand des Kurses zum inneren Wert.</p>
+<p><b>Burggraben:</b> Die App prüft über bis zu 10 Jahre, wie hoch und wie beständig Kapitalrendite und Margen waren, ob die Bruttomarge Preissetzungsmacht zeigt und ob die Margen bröckeln. Daraus wird „breit“ (ab 70 von 100), „schmal“ (ab 45) oder „keiner“.</p>
+<p><b>Innerer Wert:</b> Die Owner Earnings je Aktie (der kleinere Wert aus Gewinn und freiem Cashflow) wachsen je nach Burggraben 10 (breit), 6 (schmal) oder 3 Jahre (keiner), danach bleiben sie gleich. Gerechnet wird über 10 Jahre mit dem 5-Jahres-Wachstum (gedeckelt), alle Erträge plus Endwert (KGV <span id="tpeT"></span>) werden mit <span id="discT"></span> % pro Jahr abgezinst. <b>Sicherheitsmarge</b> = Abstand des Kurses zum inneren Wert.</p>
 <p><b>Kaufen</b>, wenn Score ≥ <span id="scT"></span> und Sicherheitsmarge ≥ <span id="mosT"></span> %. <b>Beobachten</b> bei gutem Unternehmen zu teurem Preis (oder Score ≥ 50 mit Marge). Sonst <b>Meiden</b>. Alle Schwellen lassen sich in den Einstellungen ändern.</p>
 <p><b>Nachrichten:</b> Meldungen der letzten 7 Tage werden nach positiven und negativen Schlüsselwörtern eingestuft, neuere zählen mehr. Die Stimmung verschiebt den Score um bis zu ± <span id="nwT"></span> Punkte – bei weniger als 5 klaren Meldungen entsprechend schwächer.</p>
 <p class="small mut">Eine mechanische Regel, keine Anlageberatung. Kennzahlen kommen aus Jahres-/TTM-Daten und können bei Banken und Versicherern (keine Bruttomarge, andere Verschuldung) wenig aussagen.</p></div>
+<div id="howM" hidden><h2>Mayer-Stil: Qualität + Trend</h2>
+<p>Frei nach dem, was Dr. Carmen Mayer („Mami goes Millionär“) öffentlich über ihr Vorgehen erzählt: erst die Qualität des Unternehmens prüfen, dann nur im Aufwärtstrend kaufen. Ihre genauen fünf Kennzahlen veröffentlicht sie nicht – die App nutzt deshalb fünf Kennzahlen zu Profitabilität, Wachstum und Stabilität. Keine offizielle Methode von ihr.</p>
+<ol>
+<li><b>Qualität (fünf Kennzahlen):</b> Umsatz- und Gewinnwachstum über 5 Jahre, Nettomarge, Eigenkapitalrendite und keine Verlustjahre in 10 Jahren. Kaufen nur ab <span id="mfT"></span> % erfüllter Qualität.</li>
+<li><b>Mindestens 5 Jahre an der Börse</b> – junge Firmen sind wie Kleinkinder.</li>
+<li><b>Outperformance:</b> In den letzten 52 Wochen besser als der S&P 500.</li>
+<li><b>Aufwärtstrend:</b> Kurs höchstens <span id="mhT"></span> % unter dem 52-Wochen-Hoch und das letzte halbe Jahr im Plus. (Für ihre 50- und 200-Tage-Linien bräuchte es tägliche Kursverläufe, die das Gratis-Paket nicht liefert – das ist der Ersatz.)</li>
+<li><b>Nur US-Börse</b> – wegen der Liquidität.</li>
+<li><b>Verkaufen prüfen:</b> bei <span id="msT"></span> % Verlust seit Kauf, wenn der Trend klar bricht oder die Qualität unter 50 % fällt.</li>
+</ol>
+<p class="small mut">Bewusst nicht übernommen: Hebel über Kredit (Margin) und Optionen – sie können mehr als den Einsatz kosten. Nachrichten zählen im Mayer-Stil nicht, sie liest nach eigener Aussage keine.</p></div>
 <div><h2>Datenquellen (API)</h2>
 <ul>
 <li><b>Live-Kurse:</b> <code>wss://ws.finnhub.io</code> – Echtzeit-Trades (US-Börsen), sonst alle 60 s <code>/quote</code></li>
@@ -204,6 +228,12 @@ a.look{font-size:13px;color:var(--grn);font-weight:600}
 .t3c b{font-size:17px}.t3c .rk{font-size:18px;width:auto}
 .pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}.pos label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .spk{width:100%;height:auto;display:block;margin:6px 0 2px}
+.mc{display:inline-block;margin-right:8px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-top:4px;border:1.5px solid var(--line);color:var(--mut)}.mc.breit{background:var(--grn);border-color:var(--grn);color:var(--on)}.mc.schmal{border-color:var(--sun);color:var(--sun)}.mc.keiner{border-color:var(--acc);color:var(--acc)}
+.moat{background:var(--pan);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}.moat .mh{display:flex;justify-content:space-between;align-items:center;gap:8px}.moat ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:3px}
+.plset{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 22px}.plset label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+select{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--pan);padding:0 10px;width:100%}
+.secg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.secg h3{font-size:16px;margin:0 0 8px}
+.sr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:3px 0}.sr .bar{max-width:none;width:100%;margin:0}.sr.warn .bar i{background:var(--acc)}.sr .r{text-align:right;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 </style>
 <dialog id="dlg"><div class="dh"><h3 id="dT"></h3><button id="dX" aria-label="Schließen">✕</button></div><div class="db" id="dB"></div></dialog>
@@ -230,15 +260,15 @@ a.look{font-size:13px;color:var(--grn);font-weight:600}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={roe:15,nm:10,gm:40,de:0.5,cr:1,eg:7,pe:20,pb:3,score:70,mos:25,disc:10,tpe:15,gcap:15,newsW:10,cash:80,loss:0,roest:80,bvg:7,sellScore:50,sellOver:50};
-const LBL={score:'Mindest-Score Kaufen',mos:'Mindest-Sicherheitsmarge %',disc:'Abzinsung % p. a.',tpe:'End-KGV',gcap:'Max. Wachstum % p. a.',newsW:'Gewicht Nachrichten (± Punkte)',sellScore:'Verkaufen prüfen, wenn Score unter',sellOver:'… oder Kurs % über innerem Wert'};
+const DEF={roe:15,nm:10,gm:40,de:0.5,cr:1,eg:7,pe:20,pb:3,score:70,mos:25,disc:10,tpe:15,gcap:15,moat:60,newsW:10,cash:80,loss:0,roest:80,bvg:7,sellScore:50,sellOver:50,strat:'b',mRev:10,mEps:10,mNm:10,mRoe:15,mFund:70,mHigh:15,mStop:30};
+const LBL={score:'Mindest-Score Kaufen',mos:'Mindest-Sicherheitsmarge %',disc:'Abzinsung % p. a.',tpe:'End-KGV',gcap:'Max. Wachstum % p. a.',newsW:'Gewicht Nachrichten (± Punkte)',sellScore:'Verkaufen prüfen, wenn Score unter',sellOver:'… oder Kurs % über innerem Wert',mRev:'Mayer: Umsatzwachstum 5 J. %',mEps:'Mayer: Gewinnwachstum 5 J. %',mNm:'Mayer: Nettomarge %',mRoe:'Mayer: Eigenkapitalrendite %',mFund:'Mayer: Mindest-Qualität %',mHigh:'Mayer: max. % unter 52-W.-Hoch',mStop:'Mayer: Verlustgrenze %'};
 let cfg={...DEF,...ls.get('br_cfg',{})};
 let key=ls.get('br_key','');
 let list=ls.get('br_list',['AAPL','KO','AXP','BAC','MCO','CVX','GOOGL']);
 let cache=key?ls.get('br_cache',{}):{};
 let qa=ls.get('br_qa',{});
 let isins=ls.get('br_isin',{});
-let depot=ls.get('br_depot',{}),hist=ls.get('br_hist',{});
+let depot={},hist=ls.get('br_hist',{});
 const watched=()=>[...new Set([...list,...Object.keys(depot)])];
 const isinOk=v=>{if(!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(v))return false;const d=[...v].map(c=>/\d/.test(c)?c:String(c.charCodeAt(0)-55)).join('');let sum=0;for(let i=0;i<d.length;i++){let n=+d[d.length-1-i];if(i%2){n*=2;if(n>9)n-=9}sum+=n}return sum%10===0};
 const cp=(t,l)=>`<button class="cp" data-cp="${esc(t)}">${l?esc(l)+' ':''}${esc(t)} <span aria-hidden="true">⧉</span></button>`;
@@ -252,6 +282,22 @@ const pick=(m,...ks)=>{for(const k of ks){const v=m?.[k];if(typeof v==='number'&
 const eps=m=>pick(m,'epsTTM','epsBasicExclExtraItemsTTM','epsExclExtraItemsTTM','epsInclExtraItemsTTM','epsAnnual');
 const ser=(c,k)=>(c?.ser?.[k]||[]).filter(x=>typeof x.v==='number').slice(0,10);
 const pctS=a=>a.some(x=>Math.abs(x.v)>3)?a.map(x=>x.v):a.map(x=>x.v*100);
+// Burggraben: Wie schwer ist das Geschäft zu kopieren? Hohe UND beständige Renditen und Margen über bis zu 10 Jahre.
+function moatOf(c){
+ const roic=ser(c,'roic'),base=roic.length>=5?roic:ser(c,'roe');
+ if(base.length<5)return null;
+ const rv=pctS(base),nmS=ser(c,'netMargin'),gmS=ser(c,'grossMargin'),nm=nmS.length>=5?pctS(nmS):null,gm=gmS.length>=5?pctS(gmS):null;
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)**2)))};
+ const parts=[];let pts=0,max=0;const add=(n,got,of,txt)=>{pts+=got;max+=of;parts.push({n,ok:got>=of*0.6,txt})};
+ const ar=avg(rv),lbl=roic.length>=5?'Rendite auf das eingesetzte Kapital':'Eigenkapitalrendite';
+ add('Hohe Rendite',ar>=20?30:ar>=15?20:ar>=10?10:0,30,`${lbl} im Schnitt ${nf(ar,0)} %`);
+ const hi=rv.filter(x=>x>=15).length;add('Beständig',Math.round(hi/rv.length*25),25,`${hi} von ${rv.length} Jahren über 15 %`);
+ if(gm){const g=avg(gm);add('Preissetzungsmacht',g>=50?15:g>=35?8:0,15,`Bruttomarge im Schnitt ${nf(g,0)} %`)}
+ if(nm){const d=sd(nm);add('Stabile Margen',d<=3?15:d<=6?8:0,15,`Nettomarge schwankt um ±${nf(d,1)} Prozentpunkte`);
+  const rec=avg(nm.slice(0,3)),old=avg(nm.slice(-3));add('Keine Erosion',rec>=old-1?15:rec>=old*0.75?7:0,15,`Nettomarge zuletzt ${nf(rec,0)} %, früher ${nf(old,0)} %`)}
+ const score=Math.round(pts/max*100);
+ return{score,lvl:score>=70?'breit':score>=45?'schmal':'keiner',parts,years:rv.length};
+}
 const CRIT=[
  {k:'roe',n:'Eigenkapitalrendite (ROE)',s:'ROE',why:'Verdient das Unternehmen viel auf das Kapital der Eigentümer?',u:'%',hi:1,w:2,f:m=>pick(m,'roe5Y','roeTTM','roeRfy')},
  {k:'nm',n:'Nettomarge',s:'Nettomarge',why:'Hohe Margen zeigen Preissetzungsmacht – einen Burggraben.',u:'%',hi:1,w:2,f:m=>pick(m,'netProfitMarginTTM','netProfitMarginAnnual','netProfitMargin5Y')},
@@ -263,6 +309,7 @@ const CRIT=[
  {k:'roest',n:'Jahre mit hoher Eigenkapitalrendite (10 J.)',s:'ROE-Beständigkeit',why:'Hohe Rendite nicht nur in einem Glücksjahr, sondern dauerhaft (Ziel-ROE wie oben).',u:'%',hi:1,w:1,f:(m,p,c)=>{const a=ser(c,'roe');if(a.length<5)return null;const v=pctS(a);return v.filter(x=>x>=cfg.roe).length/v.length*100}},
  {k:'cash',n:'Owner Earnings: freier Cashflow im Verhältnis zum Gewinn',s:'Cash-Qualität',why:'Buffett zählt das Geld, das wirklich übrig bleibt – nicht nur den Buchgewinn.',u:'%',hi:1,w:2,f:(m,p,c)=>{const e=eps(m);return c?.fcfps==null||!(e>0)?null:c.fcfps/e*100}},
  {k:'bvg',n:'Wertzuwachs je Aktie (Buchwert, 5 J.)',s:'Wertzuwachs',why:'Ersatz für den 1-Dollar-Test: Schafft einbehaltener Gewinn neuen Wert je Aktie? (Aktienrückkäufe drücken den Wert.)',u:'%',hi:1,w:1,f:m=>pick(m,'bookValueShareGrowth5Y')},
+ {k:'moat',n:'Burggraben (10 Jahre)',s:'Burggraben',why:'Wie schwer ist das Geschäft zu kopieren? Hohe und gleichbleibende Renditen und Margen über viele Jahre.',u:'',hi:1,w:2,fmt:(v,c)=>`${v}/100 · ${moatOf(c)?.lvl}`,f:(m,p,c)=>moatOf(c)?.score??null},
  {k:'pe',price:1,n:'KGV (mit Live-Kurs)',s:'KGV',why:'Nicht zu viel für den Gewinn bezahlen.',u:'',hi:0,w:1,f:(m,p)=>{const e=eps(m);return e==null||!p?null:e>0?p/e:-1}},
  {k:'pb',price:1,n:'Kurs-Buchwert (mit Live-Kurs)',s:'KBV',why:'Preis im Verhältnis zum Buchwert je Aktie.',u:'',hi:0,w:1,f:(m,p)=>{const b=pick(m,'bookValuePerShareQuarterly','bookValuePerShareAnnual');return b>0&&p?p/b:pick(m,'pbQuarterly','pbAnnual')}}
 ];
@@ -285,7 +332,8 @@ const QS=[
  {k:'moat',n:'Hat es einen dauerhaften Burggraben?',why:'Marke, Netzwerk, Kostenvorteil oder Wechselkosten, die in 10 Jahren noch schützen.'}
 ];
 const QV={y:1,u:.5,n:0};
-function evalS(sym){
+function evalS(sym){return cfg.strat==='m'?evalM(sym):evalB(sym)}
+function evalB(sym){
  const c=cache[sym];if(!c||!c.m)return null;
  const m=c.m,p=live[sym]?.c??c.q?.c??null;
  let got=0,tot=0;
@@ -295,8 +343,9 @@ function evalS(sym){
  for(const q of QS)if(ans[q.k]){tot+=2;got+=2*QV[ans[q.k]]}
  const known=rows.filter(r=>r.v!=null).length,base=Math.round(got/tot*100),ns=newsSent(sym),adj=Math.round(ns.s*cfg.newsW),score=Math.max(0,Math.min(100,base+adj));
  const e0=eps(m),e=c.fcfps!=null&&e0>0?(c.fcfps>0?Math.min(e0,c.fcfps):null):e0,g=Math.max(0,Math.min(cfg.gcap,pick(m,'epsGrowth5Y')??0)),r=cfg.disc/100;
+ const mo=moatOf(c),gy=mo?{breit:10,schmal:6,keiner:3}[mo.lvl]:6;
  let iv=null;
- if(e>0){iv=0;for(let t=1;t<=10;t++)iv+=e*(1+g/100)**t/(1+r)**t;iv+=e*(1+g/100)**10*cfg.tpe/(1+r)**10}
+ if(e>0){iv=0;let ee=e;for(let t=1;t<=10;t++){if(t<=gy)ee*=1+g/100;iv+=ee/(1+r)**t}iv+=ee*cfg.tpe/(1+r)**10}
  const mos=iv&&p?(iv-p)/iv*100:null;
  let v;
  if(known<5||!p)v='na';
@@ -304,8 +353,44 @@ function evalS(sym){
  else if(score>=cfg.score&&mos!=null&&mos>=cfg.mos)v='buy';
  else if(score>=cfg.score||(score>=50&&mos!=null&&mos>=cfg.mos))v='watch';
  else v='avoid';
- return{sym,name:c.prof?.name||sym,cur:c.prof?.currency||'',p,dp:live[sym]?.dp??c.q?.dp??null,rows,score,base,adj,ns,iv,mos,v,g,e,ans,open,qual:Math.round(qg/qt*100)};
+ return{sym,name:c.prof?.name||sym,cur:c.prof?.currency||'',p,dp:live[sym]?.dp??c.q?.dp??null,rows,score,base,adj,ns,iv,mos,v,g,e,mo,gy,ans,open,qual:Math.round(qg/qt*100),strat:'b',big:[[nf(iv),'Innerer Wert'],[mos==null?'–':nf(mos,0)+' %','Sicherheits\u00admarge',mos<0]]};
 }
+// Mayer-Stil: Qualität (fünf Kennzahlen: Profitabilität, Wachstum, Stabilität) + Trend und Outperformance, nur US-Börse
+const MCRIT=[
+ {k:'mRev',n:'Umsatzwachstum, 5 Jahre',s:'Umsatzwachstum',why:'Wachstum: Das Geschäft wird Jahr für Jahr größer.',u:'%',hi:1,w:2,fund:1,f:m=>pick(m,'revenueGrowth5Y')},
+ {k:'mEps',n:'Gewinnwachstum je Aktie, 5 Jahre',s:'Gewinnwachstum',why:'Wachstum: Auch der Gewinn je Aktie steigt.',u:'%',hi:1,w:2,fund:1,f:m=>pick(m,'epsGrowth5Y')},
+ {k:'mNm',n:'Nettomarge',s:'Nettomarge',why:'Profitabilität: Vom Umsatz bleibt viel übrig.',u:'%',hi:1,w:1,fund:1,f:m=>pick(m,'netProfitMarginTTM','netProfitMarginAnnual','netProfitMargin5Y')},
+ {k:'mRoe',n:'Eigenkapitalrendite',s:'ROE',why:'Profitabilität: Das Kapital arbeitet gut.',u:'%',hi:1,w:1,fund:1,f:m=>pick(m,'roe5Y','roeTTM','roeRfy')},
+ {k:'loss',n:'Verlustjahre in den letzten 10 Jahren',s:'Verlustjahre',why:'Stabilität: konstante Leistung wie ein erfahrener Spitzensportler.',u:'',hi:0,w:2,fund:1,fmt:(v,c)=>`${v} von ${ser(c,'eps').length}`,f:(m,p,c)=>{const a=ser(c,'eps');return a.length>=5?a.filter(x=>x.v<=0).length:null}},
+ {k:'mYrs',n:'Jahre an der Börse',s:'Börsenjahre',why:'Mindestens 5 Jahre gelistet – junge Firmen sind wie Kleinkinder: noch viel Arbeit.',u:'',hi:1,w:1,must:1,fmt:v=>nf(v,0)+' J.',f:(m,p,c)=>{const d=c.prof?.ipo;if(!d)return null;const t=Date.parse(d);return isFinite(t)?(Date.now()-t)/315576e5:null}},
+ {k:'mRel',n:'Outperformance: 52 Wochen gegenüber S&P 500',s:'vs. S&P 500',why:'Nur Aktien, die den Markt schlagen.',u:'%',hi:1,w:2,price:1,must:1,f:m=>pick(m,'priceRelativeToS&P50052Week')},
+ {k:'mTrend',n:'Aufwärtstrend: Abstand zum 52-Wochen-Hoch',s:'unter Hoch',why:'Nur im Aufwärtstrend kaufen: Kurs nahe am Jahreshoch und das letzte halbe Jahr im Plus.',u:'%',hi:0,w:2,price:1,must:1,f:(m,p)=>{const h=pick(m,'52WeekHigh');if(!h||!p)return null;return Math.max(0,(1-p/h)*100)}},
+ {k:'mUS',n:'US-Börse',s:'US-Börse',why:'Nur der US-Markt – wegen der hohen Liquidität.',u:'',hi:1,w:0,must:1,fmt:v=>v?'ja':'nein',f:(m,p,c,sym)=>sym.includes('.')?0:1}
+];
+const MT={mYrs:5,mRel:0,mUS:1};
+function evalM(sym){
+ const c=cache[sym];if(!c||!c.m)return null;
+ const m=c.m,p=live[sym]?.c??c.q?.c??null;
+ let got=0,tot=0,fg=0,ft=0,qg=0,qt=0;
+ const rows=MCRIT.map(x=>{const v=x.f(m,p,c,sym),t=x.k in MT?MT[x.k]:x.k==='mTrend'?cfg.mHigh:cfg[x.k],ok=v!=null&&(x.hi?(x.k==='mRel'?v>t:v>=t):v>=0&&v<=t)&&(x.k!=='mTrend'||(pick(m,'26WeekPriceReturnDaily')??0)>=0);tot+=x.w;if(ok)got+=x.w;if(x.fund){ft+=x.w;if(ok)fg+=x.w}if(!x.price){qt+=x.w;if(ok)qg+=x.w}return{...x,v,t,ok,c}});
+ const ans=qa[sym]||{},open=QS.filter(q=>!ans[q.k]).length;
+ for(const q of QS)if(ans[q.k]){tot+=2;got+=2*QV[ans[q.k]]}
+ const known=rows.filter(r=>r.v!=null).length,score=Math.round(got/tot*100),fund=Math.round(fg/ft*100),must=rows.filter(x=>x.must),mustOk=must.every(x=>x.ok),trendOk=rows.find(x=>x.k==='mTrend').ok&&rows.find(x=>x.k==='mRel').ok;
+ let v;
+ if(known<5||!p)v='na';
+ else if(ans.comp==='n')v='avoid';
+ else if(fund>=cfg.mFund&&mustOk)v='buy';
+ else if(fund>=cfg.mFund&&!trendOk&&rows.find(x=>x.k==='mUS').ok)v='watch';
+ else v='avoid';
+ const r52=pick(m,'52WeekPriceReturnDaily'),rel=pick(m,'priceRelativeToS&P50052Week'),under=rows.find(x=>x.k==='mTrend').v;
+ return{sym,name:c.prof?.name||sym,cur:c.prof?.currency||'',p,dp:live[sym]?.dp??c.q?.dp??null,mo:moatOf(c),rows,score,base:score,adj:0,ns:{s:0,pos:0,neg:0},iv:null,mos:null,v,ans,open,fund,trendOk,qual:Math.round(qg/qt*100),strat:'m',big:[[r52==null?'–':(r52>0?'+':'')+nf(r52,0)+' %','Kurs 52 Wochen',r52<0],[rel==null?'–':(rel>0?'+':'')+nf(rel,0)+' %','vs. S&P 500',rel<0]]};
+}
+const relv=r=>r.strat==='m'?pick(cache[r.sym]?.m,'priceRelativeToS&P50052Week'):r.mos;
+const mcol=r=>{const v=relv(r);return v==null?'–':(r.strat==='m'&&v>0?'+':'')+nf(v,0)+' %'};
+const mneg=r=>(relv(r)??0)<0;
+const mtxt=r=>r.strat==='m'?`vs. S&P 500 ${mcol(r)}`:`Marge ${nf(r.mos,0)} %`;
+const moatChip=r=>r.mo?`<span class="mc ${r.mo.lvl}">Burggraben ${r.mo.lvl}</span>`:'';
+const SN=()=>cfg.strat==='m'?'Mayer-Score':'Buffett-Score';
 const VT={buy:'Kaufen',watch:'Beobachten',avoid:'Meiden',na:'Daten fehlen'};
 const RANK={buy:0,watch:1,avoid:2,na:3};
 const divY=sym=>pick(cache[sym]?.m,'currentDividendYieldTTM','dividendYieldIndicatedAnnual');
@@ -313,6 +398,16 @@ const SC={add:'buy',hold:'watch',sell:'avoid',na:'na'};
 function signal(r){
  if(!r||r.v==='na')return{k:'na',t:'Daten fehlen',why:[]};
  const w=[];
+ if(r.strat==='m'){
+  const pos=depot[r.sym],loss=pos&&r.p?(r.p/pos.c-1)*100:null,tr=r.rows.find(x=>x.k==='mTrend');
+  if(r.ans.comp==='n')w.push('deine Einschätzung lautet „Nein“');
+  if(loss!=null&&loss<=-cfg.mStop)w.push(`Verlust ${nf(-loss,0)} % – die Grenze von ${cfg.mStop} % ist erreicht`);
+  if(tr.v!=null&&tr.v>cfg.mHigh*2)w.push(`Aufwärtstrend gebrochen – Kurs ${nf(tr.v,0)} % unter dem 52-Wochen-Hoch`);
+  if(r.fund<50)w.push(`Qualität nur noch ${r.fund} % – die Zahlen haben sich verschlechtert`);
+  if(w.length)return{k:'sell',t:'Verkaufen prüfen',why:w};
+  if(r.v==='buy')return{k:'add',t:'Nachkaufen',why:['starke Zahlen, Aufwärtstrend und Outperformance']};
+  return{k:'hold',t:'Halten',why:[r.trendOk?'Trend intakt, Zahlen nicht ganz top':'Trend schwächelt, aber noch keine Verkaufsgrenze erreicht']};
+ }
  if(r.ans.comp==='n'||r.ans.moat==='n')w.push('deine Einschätzung lautet „Nein“');
  if(r.score<cfg.sellScore)w.push(`Score ${r.score} unter ${cfg.sellScore} – das Geschäft hat sich verschlechtert`);
  if(r.mos!=null&&r.mos<=-cfg.sellOver)w.push(`Kurs ${nf(-r.mos,0)} % über dem inneren Wert – stark überbewertet`);
@@ -324,7 +419,7 @@ function spark(sym){
  const h=(hist[sym]||[]).slice(-60);
  if(h.length<2)return'<p class="small mut">Der Verlauf entsteht ab jetzt: jeden Tag ein Punkt.</p>';
  const W=300,H=74,xs=i=>8+i*(W-16)/(h.length-1),ys=v=>H-8-v*(H-16)/100,col={buy:'var(--grn)',watch:'var(--sun)',avoid:'var(--acc)'};
- return`<svg viewBox="0 0 ${W} ${H}" class="spk" role="img" aria-label="Verlauf des Buffett-Scores"><line x1="8" x2="${W-8}" y1="${ys(cfg.score)}" y2="${ys(cfg.score)}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--grn)" stroke-width="2.5" stroke-linejoin="round" points="${h.map((p,i)=>xs(i).toFixed(1)+','+ys(p.s).toFixed(1)).join(' ')}"/>${h.map((p,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(p.s).toFixed(1)}" r="3.5" fill="${col[p.v]||'var(--mut)'}"/>`).join('')}</svg><p class="small mut" style="margin:0">${h[0].d.split('-').reverse().join('.')} bis heute: Score ${h[0].s} → ${h[h.length-1].s} · gestrichelt die Kaufschwelle ${cfg.score} · Punkte: grün Kaufen, gelb Beobachten, rot Meiden</p>`;
+ return`<svg viewBox="0 0 ${W} ${H}" class="spk" role="img" aria-label="Verlauf des Scores"><line x1="8" x2="${W-8}" y1="${ys(cfg.score)}" y2="${ys(cfg.score)}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--grn)" stroke-width="2.5" stroke-linejoin="round" points="${h.map((p,i)=>xs(i).toFixed(1)+','+ys(p.s).toFixed(1)).join(' ')}"/>${h.map((p,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(p.s).toFixed(1)}" r="3.5" fill="${col[p.v]||'var(--mut)'}"/>`).join('')}</svg><p class="small mut" style="margin:0">${h[0].d.split('-').reverse().join('.')} bis heute: Score ${h[0].s} → ${h[h.length-1].s} · gestrichelt die Kaufschwelle ${cfg.score} · Punkte: grün Kaufen, gelb Beobachten, rot Meiden</p>`;
 }
 const byRank=(a,b)=>RANK[a.v]-RANK[b.v]||(b.score+(b.mos??-99)/2)-(a.score+(a.mos??-99)/2);
 function reason(r){
@@ -332,7 +427,8 @@ function reason(r){
  const bad=r.rows.filter(x=>!x.ok&&x.v!=null).sort((a,b)=>b.w-a.w).slice(0,2).map(x=>`${x.s} ${fv(x)}`);
  let s=ok.length?'Stark: '+ok.join(', ')+'.':'';
  if(bad.length)s+=' Schwach: '+bad.join(', ')+'.';
- if(r.ans.comp==='n')s=`Außerhalb deines Kompetenzkreises – Buffett würde nicht kaufen. `+s;
+ if(r.strat==='m'){if(r.v!=='na')s+=` Qualität ${r.fund} %, ${r.trendOk?'Aufwärtstrend mit Outperformance':'kein klarer Aufwärtstrend'}.`;if(r.rows.find(x=>x.k==='mUS').v===0)s+=' Keine US-Aktie – im Mayer-Stil ausgeschlossen.'}
+ if(r.ans.comp==='n')s=`Außerhalb deines Kompetenzkreises – nicht kaufen. `+s;
  else if(r.open)s+=` ${r.open} von 3 Fragen zu Geschäft, Management und Burggraben noch offen.`;
  if(r.ns.pos+r.ns.neg)s+=` Nachrichten (7 Tage): ${r.ns.pos} positiv, ${r.ns.neg} negativ.`;
  if(r.mos!=null)s+=r.mos>=0?` Kurs ${nf(r.mos,0)} % unter innerem Wert.`:` Kurs ${nf(-r.mos,0)} % über innerem Wert.`;
@@ -342,22 +438,26 @@ function reason(r){
 function render(){
  const all=list.map(evalS).filter(Boolean).sort(byRank);
  $('#tL').textContent=`Liste ${list.length}/${MAXL}`;
+ for(const th of document.querySelectorAll('th[data-mos]'))th.textContent=cfg.strat==='m'?'vs. S&P 500':'Sicherheitsmarge';
+ for(const b of document.querySelectorAll('#strat button'))b.setAttribute('aria-pressed',b.dataset.st===cfg.strat);
+ $('#rlT').textContent=cfg.strat==='m'?'Rangliste im Mayer-Stil':'Rangliste nach Buffett-Regeln';
+ $('#howB').hidden=cfg.strat==='m';$('#howM').hidden=cfg.strat!=='m';
  const today=ymd(new Date());let hc=false;
  for(const s of watched()){const r=evalS(s);if(!r||r.v==='na')continue;const h=hist[s]||(hist[s]=[]),last=h[h.length-1];if(!last||last.d!==today){h.push({d:today,s:r.score,v:r.v});if(h.length>120)h.shift();hc=true}else if(last.s!==r.score||last.v!==r.v){last.s=r.score;last.v=r.v;hc=true}}
  if(hc&&key)ls.set('br_hist',hist);
  const n=v=>all.filter(r=>r.v===v).length;
  $('#nBuy').textContent=n('buy');$('#nWatch').textContent=n('watch');$('#nAvoid').textContent=n('avoid');
  const best=all.find(r=>r.v==='buy');
- $('#headline').textContent=!all.length?'Kennzahlen werden geladen':best?n('buy')===1?'Eine Aktie erfüllt Buffetts Formel':`${n('buy')} Aktien erfüllen Buffetts Formel`:'Keine Aktie ist gerade günstig genug';
- $('#pick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · Marge ${nf(best.mos,0)} %</span><span class="small mut">${esc(reason(best))}</span>`
-  :`<span class="mut small">Beste Kaufempfehlung</span><span class="big">Abwarten</span><span class="small mut">Kein Titel der Liste hat Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} %. Gute Firmen zum fairen Preis stehen unter „Beobachten“.</span>`;
+ $('#headline').textContent=!all.length?'Kennzahlen werden geladen':best?n('buy')===1?'Eine Aktie erfüllt die Kaufregeln':`${n('buy')} Aktien erfüllen die Kaufregeln`:'Keine Aktie ist gerade günstig genug';
+ $('#pick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · ${mtxt(best)}</span><span class="small mut">${esc(reason(best))}</span>`
+  :`<span class="mut small">Beste Kaufempfehlung</span><span class="big">Abwarten</span><span class="small mut">${cfg.strat==='m'?`Kein Titel der Liste hat starke Zahlen und zugleich einen Aufwärtstrend mit Outperformance. Starke Firmen ohne Trend stehen unter „Beobachten“.`:`Kein Titel der Liste hat Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} %. Gute Firmen zum fairen Preis stehen unter „Beobachten“.`}</span>`;
  const rows=all.filter(r=>filter==='all'||r.v===filter);
  const loading=list.filter(s=>!cache[s]?.m);
- $('#tb').innerHTML=rows.map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span>${r.open?`<span class="small dn">${r.open} Fragen offen</span>`:''}</td><td class="r num" id="p_${esc(r.sym).replace(/[^\w]/g,'_')}">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}${r.adj?` <span class="small ${r.adj<0?'dn':'mut'}">${r.adj>0?'+':''}${r.adj} News</span>`:''}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td></tr>`).join('')
+ $('#tb').innerHTML=rows.map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span>${moatChip(r)}${r.open?`<span class="small dn">${r.open} Fragen offen</span>`:''}</td><td class="r num" id="p_${esc(r.sym).replace(/[^\w]/g,'_')}">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}${r.adj?` <span class="small ${r.adj<0?'dn':'mut'}">${r.adj>0?'+':''}${r.adj} News</span>`:''}</td><td class="r num ${mneg(r)?'dn':''}">${mcol(r)}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td></tr>`).join('')
   +loading.map(s=>`<tr><td class="nm"><b>${esc(s)}</b><span class="small ${err[s]?'dn':'mut'}">${err[s]?esc(err[s]):'lädt …'}</span></td><td></td><td></td><td></td><td></td><td>${err[s]?`<button data-rm="${esc(s)}">Entfernen</button>`:''}</td></tr>`).join('')
   +(!rows.length&&!loading.length?`<tr><td colspan="6" class="mut">Keine Aktie in dieser Gruppe.</td></tr>`:'');
  if(lastUpd)$('#upd').textContent='Zuletzt aktualisiert: '+lastUpd.toLocaleTimeString('de-DE');
- renderTop();renderTop3();renderDepot();
+ renderTop();renderTop3();renderPlan();
  if(open&&$('#dlg').open)detail(open,true);
 }
 
@@ -365,14 +465,12 @@ function detail(sym,keep){
  const r=evalS(sym);if(!r)return;open=sym;
  $('#dT').textContent=r.name;
  $('#dB').innerHTML=`<p style="margin:0 0 14px"><span class="v ${r.v}">${VT[r.v]}</span> <span class="num">${nf(r.p)} ${esc(r.cur)}</span> <span class="num ${r.dp<0?'dn':''}">${r.dp==null?'':(r.dp>0?'+':'')+nf(r.dp)+' %'}</span></p>
-<div class="big3"><div><b>${r.score}</b><span>Buffett-Score${r.adj?` (Kennzahlen ${r.base}, News ${r.adj>0?'+':''}${r.adj})`:''}</span></div><div><b>${r.iv==null?'–':nf(r.iv)}</b><span>Innerer Wert</span></div><div><b class="${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</b><span>Sicherheits­marge</span></div></div>
+<div class="big3"><div><b>${r.score}</b><span>${SN()}${r.adj?` (Kennzahlen ${r.base}, News ${r.adj>0?'+':''}${r.adj})`:''}</span></div>${r.big.map(([v,l,neg])=>`<div><b class="${neg?'dn':''}">${v}</b><span>${l}</span></div>`).join('')}</div>
 ${divY(sym)!=null?`<p class="small mut" style="margin:-6px 0 10px">Dividendenrendite: ${nf(divY(sym),2)} % im Jahr</p>`:''}
+${r.mo?`<div class="moat"><div class="mh"><b>Burggraben: ${r.mo.lvl}</b><span class="mc ${r.mo.lvl}">${r.mo.score}/100</span></div><div class="bar" style="max-width:none;width:100%;margin:6px 0 8px"><i style="width:${r.mo.score}%"></i></div><ul>${r.mo.parts.map(x=>`<li class="${x.ok?'':'dn'}">${x.ok?'✓':'✗'} <b>${x.n}:</b> ${x.txt}</li>`).join('')}</ul><p class="small mut" style="margin:6px 0 0">${r.strat==='b'?`Deshalb rechnet der innere Wert ${r.gy} Jahre mit Wachstum (breit 10, schmal 6, keiner 3), danach ohne. `:''}Je breiter der Burggraben, desto schwerer ist das Geschäft zu kopieren und desto länger halten die Gewinne.</p></div>`:'<p class="small mut">Burggraben: Für eine Bewertung fehlen noch mindestens 5 Jahre Daten.</p>'}
 <p>${esc(reason(r))}</p>
-<div class="depot"><b>Für dein Depot</b>
+<div class="depot"><b>ISIN und Kürzel</b>
 <div class="ids" style="margin:6px 0 8px">${isins[sym]?cp(isins[sym],'ISIN'):''} ${cp(sym,'Kürzel')}</div>
-<div class="pos"><label>Stück im Depot<input id="pN" type="number" inputmode="decimal" step="any" min="0" value="${depot[sym]?.n??''}"></label><label>Einstandskurs (${esc(r.cur||'USD')})<input id="pC" type="number" inputmode="decimal" step="any" min="0" value="${depot[sym]?.c??(r.p?+r.p.toFixed(2):'')}"></label></div>
-<div class="row" style="margin:8px 0 12px"><button id="pSave" class="pri">${depot[sym]?'Position ändern':'Ins Depot übernehmen'}</button>${depot[sym]?'<button id="pDel">Aus Depot entfernen</button>':''}</div>
-${depot[sym]&&r.p?(()=>{const pos=depot[sym],sg=signal(r),pl=(r.p-pos.c)*pos.n;return`<p style="margin:0 0 4px"><span class="v ${SC[sg.k]}">${sg.t}</span> <span class="num ${pl<0?'dn':'up'}">${pl>=0?'+':''}${nf(pl)} ${esc(r.cur)} (${pl>=0?'+':''}${nf((r.p/pos.c-1)*100,1)} %)</span></p><p class="small mut" style="margin:0 0 12px">${esc(sg.why.join(' · '))}</p>`})():''}
 <label class="small mut" for="isinIn">ISIN ${isins[sym]?'ändern':'eintragen'} – einmal nachschlagen, dann immer mit einem Tipp kopieren</label>
 <div class="isrow"><input id="isinIn" value="${esc(isins[sym]||'')}" placeholder="z. B. US…" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="isinSave" class="pri">Speichern</button></div>
 <p class="small" id="isinMsg" style="margin:6px 0 0"><a class="look" href="https://www.google.com/search?q=${encodeURIComponent(r.name+' '+sym+' ISIN')}" target="_blank" rel="noopener">ISIN im Internet nachschlagen ↗</a>${/^[A-Z]+$/.test(sym)?' · Bei Weltkonzernen ist das die US-Notierung (ADR); im Depot findest du auch die Heimatbörse.':''}</p></div>
@@ -391,7 +489,7 @@ ${(cache[sym]?.n?.items||[]).slice(0,10).map(a=>`<div class="nw"><span class="tg
 <div class="row"><button id="dRef">Kennzahlen neu laden</button>${list.includes(sym)?'<button id="dRm">Von Liste entfernen</button>':'<button id="dAdd" class="pri">Auf meine Liste</button>'}</div>`;
  if(!keep)$('#dlg').showModal();
  if($('#dRm'))$('#dRm').onclick=()=>{list=list.filter(s=>s!==sym);ls.set('br_list',list);unsub(sym);$('#dlg').close();open=null;render()};
- $('#pSave').onclick=()=>{const n=parseFloat(String($('#pN').value).replace(',','.')),c=parseFloat(String($('#pC').value).replace(',','.'));if(!(n>0)){$('#pN').focus();return}if(!(c>0)){$('#pC').focus();return}depot[sym]={n,c};ls.set('br_depot',depot);sub(sym);detail(sym,true);render()};
+ if($('#pSave'))$('#pSave').onclick=()=>{const n=parseFloat(String($('#pN').value).replace(',','.')),c=parseFloat(String($('#pC').value).replace(',','.'));if(!(n>0)){$('#pN').focus();return}if(!(c>0)){$('#pC').focus();return}depot[sym]={n,c};ls.set('br_depot',depot);sub(sym);detail(sym,true);render()};
  if($('#pDel'))$('#pDel').onclick=()=>{delete depot[sym];ls.set('br_depot',depot);detail(sym,true);render()};
  $('#isinSave').onclick=()=>{const v=$('#isinIn').value.trim().toUpperCase().replace(/\s/g,'');if(!v){delete isins[sym];ls.set('br_isin',isins);render();return}if(!isinOk(v)){$('#isinMsg').innerHTML='<span class="dn">Das ist keine gültige ISIN – bitte noch einmal prüfen (12 Zeichen, z. B. US0378331005).</span>';return}isins[sym]=v;ls.set('br_isin',isins);detail(sym,true);render()};
  if($('#dAdd'))$('#dAdd').onclick=()=>{addSym(sym);detail(sym,true)};
@@ -404,18 +502,18 @@ const Q=[];let pumping=false;
 const call=p=>fetch(`${API}${p}${p.includes('?')?'&':'?'}token=${encodeURIComponent(key)}`).then(r=>{if(r.status===429)throw Error('Abruflimit erreicht – kurz warten');if(r.status===401||r.status===403)throw Error('Schlüssel ungültig oder Daten nicht im kostenlosen Paket');if(!r.ok)throw Error('Fehler '+r.status);return r.json()});
 function api(p,pri=0){return new Promise((res,rej)=>{let i=Q.findIndex(t=>t.pri>pri);if(i<0)i=Q.length;Q.splice(i,0,{p,pri,res,rej});pump()})}
 async function pump(){if(pumping)return;pumping=true;while(Q.length){const t=Q.shift();try{t.res(await call(t.p))}catch(e){t.rej(e);if(/Abruflimit/.test(e.message))await sleep(15000)}await sleep(1100)}pumping=false}
-const KEEP=['roe5Y','roeTTM','roeRfy','netProfitMarginTTM','netProfitMarginAnnual','netProfitMargin5Y','grossMarginTTM','grossMarginAnnual','grossMargin5Y','totalDebt/totalEquityAnnual','totalDebt/totalEquityQuarterly','currentRatioAnnual','currentRatioQuarterly','epsGrowth5Y','epsTTM','epsBasicExclExtraItemsTTM','epsExclExtraItemsTTM','epsInclExtraItemsTTM','epsAnnual','bookValuePerShareQuarterly','bookValuePerShareAnnual','pbQuarterly','pbAnnual','bookValueShareGrowth5Y','pfcfShareTTM','pfcfShareAnnual','marketCapitalization','currentDividendYieldTTM','dividendYieldIndicatedAnnual'];
+const KEEP=['roe5Y','roeTTM','roeRfy','netProfitMarginTTM','netProfitMarginAnnual','netProfitMargin5Y','grossMarginTTM','grossMarginAnnual','grossMargin5Y','totalDebt/totalEquityAnnual','totalDebt/totalEquityQuarterly','currentRatioAnnual','currentRatioQuarterly','epsGrowth5Y','epsTTM','epsBasicExclExtraItemsTTM','epsExclExtraItemsTTM','epsInclExtraItemsTTM','epsAnnual','bookValuePerShareQuarterly','bookValuePerShareAnnual','pbQuarterly','pbAnnual','bookValueShareGrowth5Y','pfcfShareTTM','pfcfShareAnnual','marketCapitalization','currentDividendYieldTTM','dividendYieldIndicatedAnnual','52WeekHigh','52WeekLow','13WeekPriceReturnDaily','26WeekPriceReturnDaily','52WeekPriceReturnDaily','priceRelativeToS&P50052Week','revenueGrowth5Y'];
 const trim=m=>{const o={};for(const k of KEEP)if(typeof m?.[k]==='number')o[k]=m[k];return o};
-for(const c of Object.values(cache)){if(c.m)c.m=trim(c.m);if(c.prof)c.prof={name:c.prof.name,currency:c.prof.currency}}
+for(const c of Object.values(cache)){if(c.m)c.m=trim(c.m);if(c.prof)c.prof={name:c.prof.name,currency:c.prof.currency,ipo:c.prof.ipo,ind:c.prof.ind}}
 async function fetchMetrics(sym,pri){
  const c=cache[sym]||(cache[sym]={});
  const m=await api(`/stock/metric?symbol=${enc(sym)}&metric=all`,pri);c.m=trim(m?.metric);
  const an=m?.series?.annual||{},tr=a=>(Array.isArray(a)?a:[]).slice(0,10).map(x=>({p:x.period,v:x.v}));
- c.ser={eps:tr(an.eps),roe:tr(an.roe)};c.fcfps=undefined;c.at=Date.now();
+ c.ser={eps:tr(an.eps),roe:tr(an.roe),roic:tr(an.roic),netMargin:tr(an.netMargin),grossMargin:tr(an.grossMargin)};c.fcfps=undefined;c.at=Date.now();c.ver=3;
 }
 async function fetchQuote(sym,pri){
  const c=cache[sym]||(cache[sym]={});
- if(!c.prof?.name){const pr=await api(`/stock/profile2?symbol=${enc(sym)}`,pri)||{};c.prof={name:pr.name||sym,currency:pr.currency||''}}
+ if(!c.prof?.name||c.prof.ipo===undefined||c.prof.ind===undefined){const pr=await api(`/stock/profile2?symbol=${enc(sym)}`,pri)||{};c.prof={name:pr.name||sym,currency:pr.currency||'',ipo:pr.ipo||'',ind:pr.finnhubIndustry||''}}
  const q=await api(`/quote?symbol=${enc(sym)}`,pri);
  if(q&&q.c){c.q={c:q.c,dp:q.dp,pc:q.pc,t:Date.now()};live[sym]={c:q.c,dp:q.dp,pc:q.pc};const pf=pick(c.m,'pfcfShareTTM','pfcfShareAnnual');if(c.fcfps===undefined)c.fcfps=pf?q.c/pf:null}
 }
@@ -423,7 +521,7 @@ const enc=encodeURIComponent;
 async function load(sym,force){
  const c=cache[sym]||{};
  try{
-  if(force||!c.m||!c.ser||Date.now()-(c.at||0)>864e5){cache[sym]=c;if(force)c.prof=null;await fetchMetrics(sym,0)}
+  if(force||!c.m||!c.ser||c.ver!==3||Date.now()-(c.at||0)>864e5){cache[sym]=c;if(force)c.prof=null;await fetchMetrics(sym,0)}
   await fetchQuote(sym,0);
   if(!c.n||Date.now()-c.n.at>36e5)await loadNews(sym);
   ls.set('br_cache',cache);lastUpd=new Date();
@@ -468,7 +566,7 @@ function nextJob(){
  const cand=UNI.filter(s=>cache[s]?.m&&!inflight.has(s)).map(evalS).filter(r=>r&&r.qual>=60).sort((a,b)=>b.qual-a.qual).slice(0,60);
  const noQ=cand.find(r=>!cache[r.sym].q);
  if(noQ)return[noQ.sym,()=>fetchQuote(noQ.sym,5)];
- const todo=UNI.find(s=>!inflight.has(s)&&!fresh(cache[s]?.at,864e5));
+ const todo=UNI.find(s=>!inflight.has(s)&&(!fresh(cache[s]?.at,864e5)||(cache[s]?.m&&Object.keys(cache[s].m).length&&cache[s].ver!==3)));
  if(todo)return[todo,()=>fetchMetrics(todo,5)];
  const old=cand.filter(r=>!fresh(cache[r.sym].q?.t,3e5)&&!watched().includes(r.sym)).sort((a,b)=>(cache[a.sym].q?.t||0)-(cache[b.sym].q?.t||0))[0];
  if(old)return[old.sym,()=>fetchQuote(old.sym,5)];
@@ -492,13 +590,13 @@ function renderTop(){
  const done=UNI.filter(s=>fresh(cache[s]?.at,864e5)).length,pct=Math.round(done/UNI.length*100);
  const all=UNI.map(evalS).filter(r=>r&&r.p&&(r.v==='buy'||r.v==='watch')).sort(byRank).slice(0,30);
  const nb=all.filter(r=>r.v==='buy').length,best=all.find(r=>r.v==='buy');
- $('#tHead').textContent=nb?`${nb} Aktie${nb>1?'n':''} weltweit ${nb>1?'erfüllen':'erfüllt'} Buffetts Formel`:done<UNI.length?'Suche läuft – noch keine Kaufempfehlung':'Weltweit ist gerade keine Aktie günstig genug';
+ $('#tHead').textContent=nb?`${nb} Aktie${nb>1?'n':''} weltweit ${nb>1?'erfüllen':'erfüllt'} die Kaufregeln`:done<UNI.length?'Suche läuft – noch keine Kaufempfehlung':'Weltweit ist gerade keine Aktie günstig genug';
  $('#tSub').textContent=`Kaufen: ${nb} · Beobachten: ${all.length-nb}`;
  $('#tProg').style.width=pct+'%';
  $('#tProgT').textContent=done<UNI.length?`Geprüft: ${done} von ${UNI.length} Aktien – beim ersten Mal etwa 15–20 Minuten. App dafür offen lassen.`:`Alle ${UNI.length} Aktien geprüft. Kurse der Kandidaten werden alle paar Minuten erneuert, Kennzahlen täglich.`;
- $('#tPick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · Marge ${nf(best.mos,0)} %</span><span class="small mut">${esc(reason(best))}</span>`:`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">Abwarten</span><span class="small mut">Sobald eine Aktie Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} % erreicht, erscheint sie hier automatisch.</span>`;
+ $('#tPick').innerHTML=best?`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">${esc(best.name)}</span><span class="num">${nf(best.p)} ${esc(best.cur)} · Score ${best.score} · ${mtxt(best)}</span><span class="small mut">${esc(reason(best))}</span>`:`<span class="mut small">Beste Kaufempfehlung weltweit</span><span class="big">Abwarten</span><span class="small mut">Sobald eine Aktie Score ≥ ${cfg.score} und Sicherheitsmarge ≥ ${cfg.mos} % erreicht, erscheint sie hier automatisch.</span>`;
  const now=new Set(all.map(r=>r.sym));
- $('#tb2').innerHTML=all.map((r,i)=>`<tr data-s="${esc(r.sym)}" class="${prevTop.size&&!prevTop.has(r.sym)?'flash':''}"><td class="rk">${i+1}</td><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span></td><td class="r num">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td class="r num ${r.mos<0?'dn':''}">${r.mos==null?'–':nf(r.mos,0)+' %'}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td><td>${list.includes(r.sym)?'<span class="small mut">auf Liste</span>':`<button class="add" data-add2="${esc(r.sym)}">+ Liste</button>`}</td></tr>`).join('')||`<tr><td colspan="8" class="mut">${done?'Noch keine Aktie erfüllt die Regeln. Die Suche läuft weiter.':'Suche startet …'}</td></tr>`;
+ $('#tb2').innerHTML=all.map((r,i)=>`<tr data-s="${esc(r.sym)}" class="${prevTop.size&&!prevTop.has(r.sym)?'flash':''}"><td class="rk">${i+1}</td><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span>${moatChip(r)}</td><td class="r num">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.dp<0?'dn':'up'}">${r.dp==null?'–':(r.dp>0?'+':'')+nf(r.dp)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td class="r num ${mneg(r)?'dn':''}">${mcol(r)}</td><td><span class="v ${r.v}">${VT[r.v]}</span></td><td>${list.includes(r.sym)?'<span class="small mut">auf Liste</span>':`<button class="add" data-add2="${esc(r.sym)}">+ Liste</button>`}</td></tr>`).join('')||`<tr><td colspan="8" class="mut">${done?'Noch keine Aktie erfüllt die Regeln. Die Suche läuft weiter.':'Suche startet …'}</td></tr>`;
  prevTop=now;
 }
 function addSym(s){
@@ -507,29 +605,45 @@ function addSym(s){
  list.push(s);ls.set('br_list',list);sub(s);render();load(s);return true;
 }
 function alertMsg(t){setStat('',t)}
-function route(){const h=location.hash;page=h==='#top'?'top':h==='#depot'?'depot':'liste';$('#pgList').hidden=page!=='liste';$('#pgTop').hidden=page!=='top';$('#pgDepot').hidden=page!=='depot';for(const[id,pg]of[['tL','liste'],['tT','top'],['tD','depot']])$('#'+id).setAttribute('aria-current',page===pg?'page':'false');render()}
+function route(){const h=location.hash;page=h==='#top'?'top':h==='#plan'?'plan':'liste';$('#pgList').hidden=page!=='liste';$('#pgTop').hidden=page!=='top';$('#pgDepot').hidden=true;$('#pgPlan').hidden=page!=='plan';if(page==='plan')fillPlan();for(const[id,pg]of[['tL','liste'],['tT','top'],['tP','plan']])$('#'+id).setAttribute('aria-current',page===pg?'page':'false');render()}
 function renderTop3(){
  const el=$('#top3');if(page!=='liste')return;
  if(!key){el.innerHTML='';return}
  const t=UNI.map(evalS).filter(r=>r&&r.p&&r.v==='buy').sort(byRank).slice(0,3);
- el.innerHTML=t.length?`<h2 style="font-size:22px;margin:0 0 10px">Top 3 weltweit</h2><div class="t3">${t.map((r,i)=>`<button class="t3c" data-s="${esc(r.sym)}"><span class="rk">${i+1}</span><b>${esc(r.name)}</b><span class="small mut">Score ${r.score} · Sicherheitsmarge ${nf(r.mos,0)} %</span></button>`).join('')}</div>`:'';
+ el.innerHTML=t.length?`<h2 style="font-size:22px;margin:0 0 10px">Top 3 weltweit</h2><div class="t3">${t.map((r,i)=>`<button class="t3c" data-s="${esc(r.sym)}"><span class="rk">${i+1}</span><b>${esc(r.name)}</b><span class="small mut">Score ${r.score} · ${mtxt(r)}</span></button>`).join('')}</div>`:'';
 }
-function renderDepot(){
- if(page!=='depot')return;
- const ps=Object.entries(depot).map(([s,p])=>{const r=evalS(s),price=r?.p??live[s]?.c??null;return{s,p,r,price,val:price!=null?price*p.n:null,pl:price!=null?(price-p.c)*p.n:null,sg:signal(r)}});
- const tv=ps.reduce((a,x)=>a+(x.val??x.p.c*x.p.n),0),tc=ps.reduce((a,x)=>a+x.p.c*x.p.n,0),pl=tv-tc;
- const curs=[...new Set(ps.map(x=>x.r?.cur||'USD'))],cu=curs.length===1?curs[0]:'(gemischt)';
- $('#dVal').textContent=ps.length?`${nf(tv)} ${cu}`:'Noch leer';
- $('#dPL').innerHTML=ps.length?`<span class="${pl<0?'dn':'up'}">${pl>=0?'+':''}${nf(pl)} ${esc(cu)} (${pl>=0?'+':''}${nf(tc?pl/tc*100:0,1)} %)</span>`:'<span class="mut" style="font-size:16px;font-weight:400">Trag deine Aktien unten ein – oder in der Detailansicht jeder Aktie.</span>';
- const c=k=>ps.filter(x=>x.sg.k===k).length;$('#nAdd2').textContent=c('add');$('#nHold2').textContent=c('hold');$('#nSell2').textContent=c('sell');
- const wv=ps.filter(x=>x.r&&x.r.v!=='na'&&x.val),dsc=wv.length?Math.round(wv.reduce((a,x)=>a+x.r.score*x.val,0)/wv.reduce((a,x)=>a+x.val,0)):null,sells=ps.filter(x=>x.sg.k==='sell');
- $('#dPick').innerHTML=`<span class="mut small">Depot-Score nach Buffett (nach Wert gewichtet)</span><span class="big">${dsc??'–'}</span><span class="small mut">${sells.length?'Bitte prüfen: '+esc(sells.map(x=>x.r?.name||x.s).join(', ')):'Kein Verkaufssignal – Geduld ist Buffetts wichtigste Regel.'}</span>`;
- $('#tb3').innerHTML=ps.sort((a,b)=>(b.val||0)-(a.val||0)).map(x=>`<tr data-s="${esc(x.s)}"><td class="nm"><b>${esc(x.r?.name||x.s)}</b><span class="ids">${idLine(x.s)}</span></td><td class="r num">${nf(x.p.n,x.p.n%1?2:0)}</td><td class="r num">${nf(x.p.c)}</td><td class="r num">${nf(x.price)}</td><td class="r num">${nf(x.val)}</td><td class="r num ${x.pl<0?'dn':'up'}">${x.pl==null?'–':`${x.pl>=0?'+':''}${nf(x.pl)} (${x.pl>=0?'+':''}${nf((x.price/x.p.c-1)*100,1)} %)`}</td><td><span class="v ${SC[x.sg.k]}">${x.sg.t}</span></td></tr>`).join('')||'<tr><td colspan="7" class="mut">Noch keine Positionen.</td></tr>';
- $('#ssT').textContent=cfg.sellScore;$('#soT').textContent=cfg.sellOver;
+let plan={amt:1000,etf:0,n:10,src:'list',...ls.get('br_plan',{})};
+const IND={Technology:'Technologie',Semiconductors:'Halbleiter',Banking:'Banken','Financial Services':'Finanzdienste',Insurance:'Versicherungen',Pharmaceuticals:'Pharma',Biotechnology:'Biotech','Health Care':'Gesundheit','Life Sciences Tools & Services':'Gesundheit',Media:'Medien',Retail:'Handel',Beverages:'Getränke','Food Products':'Lebensmittel',Energy:'Energie','Oil & Gas':'Öl & Gas',Utilities:'Versorger',Automobiles:'Auto','Aerospace & Defense':'Luftfahrt & Rüstung',Machinery:'Maschinenbau',Chemicals:'Chemie',Metals:'Metalle','Metals & Mining':'Bergbau',Telecommunication:'Telekom','Real Estate':'Immobilien','Hotels, Restaurants & Leisure':'Gastgewerbe & Freizeit',Logistics:'Logistik',Airlines:'Fluglinien',Textiles:'Textil & Mode','Consumer products':'Konsumgüter',Commercial:'Dienstleistungen',Software:'Software'};
+const ind=s=>{const i=cache[s]?.prof?.ind;return i?IND[i]||i:'Unbekannt'};
+function fillPlan(){$('#plAmt').value=plan.amt;$('#plEtf').value=plan.etf;$('#plN').value=plan.n;$('#plSrc').value=plan.src}
+for(const id of['plAmt','plEtf','plN','plSrc'])$('#'+id).addEventListener('input',()=>{const n=v=>Math.max(0,parseFloat(String(v).replace(',','.'))||0);plan={amt:n($('#plAmt').value),etf:Math.min(100,n($('#plEtf').value)),n:Math.max(1,Math.min(25,Math.round(n($('#plN').value))||1)),src:$('#plSrc').value};ls.set('br_plan',plan);renderPlan()});
+function secBars(map,tot,warn){const e=Object.entries(map).sort((a,b)=>b[1]-a[1]);return e.length?e.map(([k,v])=>{const pc=tot?v/tot*100:0;return`<div class="sr ${warn&&pc>40?'warn':''}"><span>${esc(k)}</span><span class="bar"><i style="width:${pc.toFixed(1)}%"></i></span><span class="r">${nf(pc,0)} %</span></div>`}).join('')+(warn&&e.some(([,v])=>v/tot>0.4)?'<p class="small dn" style="margin:6px 0 0">Klumpenrisiko: Eine Branche hat mehr als 40 %.</p>':''):'<p class="small mut">Noch keine Daten.</p>'}
+function renderPlan(){
+ if(page!=='plan')return;
+ const other=cfg.strat==='m'?evalB:evalM;
+ const src=plan.src==='world'?UNI:plan.src==='both'?[...new Set([...list,...UNI])]:list;
+ const ev=src.map(s=>{const r=evalS(s);if(!r||r.v!=='buy'||!r.p)return null;const o=other(s),dbl=!!o&&o.v==='buy';return{r,dbl,w:r.score*(dbl?1.25:1)*(r.mo?.lvl==='breit'?1.1:1)}}).filter(Boolean).sort((a,b)=>b.w-a.w);
+ const total=plan.amt,etf=Math.round(total*plan.etf/100/5)*5,rest=total-etf,cnt={},pk=[];
+ for(const x of ev){const i=ind(x.r.sym);if((cnt[i]||0)>=3)continue;cnt[i]=(cnt[i]||0)+1;pk.push(x);if(pk.length>=plan.n)break}
+ while(pk.length>1&&rest/pk.length<25)pk.pop();
+ const sw=pk.reduce((a,x)=>a+x.w,0);let al=pk.map(x=>({...x,a:sw?x.w/sw*rest:0}));
+ for(let k=0;k<6&&al.length>3;k++){const cap=rest*0.25;let ex=0;for(const x of al)if(x.a>cap+0.01){ex+=x.a-cap;x.a=cap;x.cap=1}if(!ex)break;const un=al.filter(x=>!x.cap),uw=un.reduce((a,x)=>a+x.w,0);if(!uw)break;for(const x of un)x.a+=ex*x.w/uw}
+ for(const x of al)x.a=Math.round(x.a/5)*5;
+ if(al.length){const d=rest-al.reduce((a,x)=>a+x.a,0);al[0].a+=d}
+ const nm=cfg.strat==='m'?'Mayer-Stil':'Buffett';
+ $('#plSum').textContent=al.length?`${nf(total,0)} € auf ${al.length} Aktie${al.length>1?'n':''}${etf?' und einen ETF':''}`:etf?`${nf(etf,0)} € in einen Welt-ETF`:'Gerade kein Kauf';
+ $('#plSub').textContent=al.length?`Strategie ${nm} · aus ${plan.src==='world'?'Weltweit Top':plan.src==='both'?'Liste und Weltweit Top':'deiner Liste'} · ${ev.length} Aktie${ev.length===1?'':'n'} mit „Kaufen“ gefunden`:`Im Moment hat keine Aktie ${plan.src==='list'?'deiner Liste ':''}„Kaufen“ im ${nm}. Viele legen das Geld dann in den ETF oder warten auf dem Tagesgeld bis zum nächsten Monat.${!key?' (Beispieldaten: Weltweit Top braucht deinen Schlüssel.)':''}`;
+ $('#tb4').innerHTML=(etf?`<tr><td class="nm"><b>Welt-ETF</b><span class="small mut">z. B. auf MSCI World oder FTSE All-World</span></td><td>breit gestreut</td><td class="r num"><b>${nf(etf,0)} €</b></td><td class="r num">${nf(etf/total*100,0)} %</td><td class="small">Basis für Ruhe im Depot</td></tr>`:'')+al.map(x=>`<tr data-s="${esc(x.r.sym)}"><td class="nm"><b>${esc(x.r.name)}</b><span class="ids">${idLine(x.r.sym)}</span>${moatChip(x.r)}</td><td>${esc(ind(x.r.sym))}</td><td class="r num"><b>${nf(x.a,0)} €</b></td><td class="r num">${nf(x.a/total*100,0)} %</td><td class="small">Score ${x.r.score}${x.r.mo?` · Burggraben ${x.r.mo.lvl}`:''}${x.dbl?(cfg.strat==='m'?' · auch nach Buffett „Kaufen“':' · auch im Mayer-Stil „Kaufen“'):''}</td></tr>`).join('')||(etf?'':'<tr><td colspan="5" class="mut">Kein Vorschlag – siehe oben.</td></tr>');
+ const pm={};for(const x of al)pm[ind(x.r.sym)]=(pm[ind(x.r.sym)]||0)+x.a;
+ const lm={};for(const s of list)if(cache[s]?.m){const i=ind(s);lm[i]=(lm[i]||0)+1}
+ $('#secP').innerHTML=secBars(pm,rest,1);$('#secL').innerHTML=secBars(lm,Object.values(lm).reduce((a,b)=>a+b,0),1);
+ const db=src.map(s=>{const b=evalB(s),m=evalM(s);if(!b||!m||!b.p)return null;if(b.v!=='buy'&&m.v!=='buy')return null;return{s,b,m,k:(b.v==='buy')+(m.v==='buy')+(b.v==='watch'||m.v==='watch')*0.5}}).filter(Boolean).sort((x,y)=>y.k-x.k||(y.b.score+y.m.score)-(x.b.score+x.m.score)).slice(0,20);
+ $('#tb5').innerHTML=db.map(x=>`<tr data-s="${esc(x.s)}"><td class="nm"><b>${esc(x.b.name)}</b><span class="ids">${idLine(x.s)}</span></td><td><span class="v ${x.b.v}">${VT[x.b.v]}</span> <span class="small mut">${x.b.score}</span></td><td><span class="v ${x.m.v}">${VT[x.m.v]}</span> <span class="small mut">${x.m.score}</span></td><td>${x.b.mo?`<span class="mc ${x.b.mo.lvl}">${x.b.mo.lvl}</span>`:'–'}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">Noch keine Aktie mit „Kaufen“ in einer der beiden Strategien.</td></tr>';
 }
-$('#tb3').onclick=e=>{const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
+$('#tb4').onclick=e=>{const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
+$('#tb5').onclick=e=>{const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
+$('#strat').onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.dataset.st===cfg.strat)return;cfg.strat=b.dataset.st;ls.set('br_cfg',cfg);prevTop=new Set();render()};
 $('#top3').onclick=e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(s)detail(s)};
-$('#df').onsubmit=async e=>{e.preventDefault();const s=$('#dq').value.trim().toUpperCase();if(!s)return;$('#dq').value='';if(!cache[s]?.m&&key){setStat('','Lade '+s+' …');await load(s)}if(cache[s]?.m)detail(s);else setStat('',`${s} nicht gefunden – nutze die Suche auf der Seite „Liste“.`)};
 addEventListener('hashchange',route);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;e.stopPropagation();e.preventDefault();const t=b.dataset.cp,old=b.innerHTML;try{await navigator.clipboard.writeText(t);b.textContent='Kopiert ✓'}catch(x){const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');b.textContent='Kopiert ✓'}catch(y){b.textContent=t}i.remove()}setTimeout(()=>{b.innerHTML=old},1500)},true);
 document.addEventListener('click',e=>{if(e.target.closest('a.look'))e.stopPropagation()},true);
@@ -544,8 +658,11 @@ function demo(){
  cache.AAPL.n={at:Date.now(),items:[dn('Sample: analysts warn of weak demand, shares drop',5),dn('Sample: supplier cuts forecast',30),dn('Sample: company announces record buyback',60)]};
  const EX={AAPL:[7,-5,0],KO:[2.2,3,0],AXP:[null,9,0],BAC:[null,6,0],MCO:[12,4,0],CVX:[9.5,2,1],GOOGL:[8.5,15,0]};
  for(const[s,[f,b,l]]of Object.entries(EX)){const c=cache[s],e=c.m.epsTTM,r=c.m.roe5Y;c.fcfps=f;c.m.bookValueShareGrowth5Y=b;c.ser={eps:Array.from({length:10},(_,i)=>({v:i===5&&l?-1:+(e/(1.06**i)).toFixed(2)})),roe:Array.from({length:10},(_,i)=>({v:r*(i%3?1:.8)}))}}
+ for(const[s,sw]of Object.entries({AAPL:1.5,KO:1,AXP:2,BAC:4,MCO:2,CVX:7,GOOGL:2})){const c=cache[s],nm=c.m.netProfitMarginTTM,gm=c.m.grossMarginTTM;c.ser.netMargin=Array.from({length:10},(_,i)=>({v:nm+Math.sin(i*1.7)*sw-(s==='CVX'?i*-0.6:0)}));if(gm)c.ser.grossMargin=Array.from({length:10},(_,i)=>({v:gm+Math.cos(i)*sw}))}
+ const DI={AAPL:'Technology',KO:'Beverages',AXP:'Financial Services',BAC:'Banking',MCO:'Financial Services',CVX:'Energy',GOOGL:'Media'};for(const[s,i]of Object.entries(DI))cache[s].prof.ind=i;
+ const MX={AAPL:[8,260,5,2,10,'1980-12-12'],KO:[4,74,3,-10,6,'1919-09-05'],AXP:[9,310,12,15,30,'1977-05-18'],BAC:[5,48,8,5,20,'1978-01-13'],MCO:[9,520,-4,-5,5,'2000-10-02'],CVX:[3,168,-6,-18,-2,'1970-01-02'],GOOGL:[18,190,15,12,28,'2004-08-19']};
+ for(const[s,[rv,hi,r26,rel,r52,ipo]]of Object.entries(MX)){const m=cache[s].m;Object.assign(m,{revenueGrowth5Y:rv,'52WeekHigh':hi,'26WeekPriceReturnDaily':r26,'priceRelativeToS&P50052Week':rel,'52WeekPriceReturnDaily':r52});cache[s].prof.ipo=ipo}
  qa={GOOGL:{comp:'y',mgmt:'y',moat:'y'},AAPL:{comp:'y'}};
- if(!Object.keys(depot).length)depot={GOOGL:{n:10,c:150},KO:{n:20,c:62},MCO:{n:2,c:520}};
  hist.GOOGL=Array.from({length:14},(_,i)=>{const d=new Date(Date.now()-(14-i)*864e5),v=[62,64,63,66,68,67,71,73,72,75,78,80,84,90][i];return{d:ymd(d),s:v,v:v>=70?'buy':'watch'}});
  list=Object.keys(DEMO);setStat('live','Beispieldaten');$('#demo').style.display='block';lastUpd=new Date();
 }
@@ -631,7 +748,7 @@ $('#sSave').onclick=()=>{
 };
 function explain(){
  $('#crit').innerHTML=CRIT.map(x=>`<li><b>${esc(x.n)}</b> ${x.hi?'≥':'≤'} ${nf(cfg[x.k],x.u?0:1)}${x.u?' %':''} <span class="mut">(Gewicht ${x.w})</span> – ${esc(x.why)}</li>`).join('');
- $('#tpeT').textContent=cfg.tpe;$('#discT').textContent=cfg.disc;$('#scT').textContent=cfg.score;$('#mosT').textContent=cfg.mos;$('#nwT').textContent=cfg.newsW;
+ $('#tpeT').textContent=cfg.tpe;$('#discT').textContent=cfg.disc;$('#scT').textContent=cfg.score;$('#mosT').textContent=cfg.mos;$('#mfT').textContent=cfg.mFund;$('#mhT').textContent=cfg.mHigh;$('#msT').textContent=cfg.mStop;$('#nwT').textContent=cfg.newsW;
 }
 
 /* ---------- Start ---------- */
