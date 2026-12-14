@@ -738,9 +738,9 @@ function fillSettings(){
 }
 $('#setB').onclick=fillSettings;$('#demoB').onclick=fillSettings;
 $('#sX').onclick=()=>$('#sdlg').close();
-$('#sReset').onclick=()=>{for(const k in DEF)$('#t_'+k).value=DEF[k]};
+$('#sReset').onclick=()=>{for(const k in DEF){const el=$('#t_'+k);if(el)el.value=DEF[k]}};
 $('#sSave').onclick=()=>{
- for(const k in DEF){const v=parseFloat($('#t_'+k).value);if(isFinite(v))cfg[k]=v}
+ for(const k in DEF){const el=$('#t_'+k);if(!el)continue;const v=parseFloat(el.value);if(isFinite(v))cfg[k]=v}
  ls.set('br_cfg',cfg);explain();
  const nk=$('#key').value.trim();$('#sdlg').close();
  if(nk!==key){key=nk;ls.set('br_key',key);location.reload();return}
