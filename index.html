@@ -66,10 +66,10 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <style>
 .tabs{display:flex;gap:6px;margin-top:14px}
 .strat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.strat button{min-height:36px;border-radius:999px;border-color:var(--line);color:var(--ink);font-size:14px;padding:0 12px}.strat button[aria-pressed=true]{background:var(--forest);color:#eef4e2;border-color:var(--forest)}
-.tabs a{font-size:15px;flex:1;text-align:center;padding:11px 8px;border-radius:999px;background:var(--pan);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;min-height:44px}
+.tabs a{font-size:15px;white-space:nowrap;padding-inline:4px!important;flex:1;text-align:center;padding:11px 8px;border-radius:999px;background:var(--pan);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;min-height:44px}
 .tabs a[aria-current=page]{background:var(--grn);color:var(--on);border-color:var(--grn)}
 </style>
-<nav class="tabs"><a href="#liste" id="tL">Liste</a><a href="#top" id="tT">Weltweit</a><a href="#plan" id="tP">Plan</a></nav>
+<nav class="tabs"><a href="#liste" id="tL">Liste</a><a href="#top" id="tT">Weltweit</a><a href="#plan" id="tP">Plan</a><a href="#neu" id="tN">Neu</a></nav>
 <div class="strat" id="strat" role="group" aria-label="Strategie"><span class="small mut">Strategie</span><button data-st="b" aria-pressed="true">Buffett · Value</button><button data-st="m" aria-pressed="false">Mayer-Stil · Qualität + Trend</button></div>
 <div id="pgList">
 <div id="demo">Beispieldaten – zum Ausprobieren. Trage deinen kostenlosen Finnhub-Schlüssel ein, dann kommen echte Kurse und Kennzahlen.<button id="demoB">Schlüssel eintragen</button></div>
@@ -119,6 +119,28 @@ td.r,th.r{text-align:right}
 .add{min-height:36px;border-radius:999px;padding:0 12px;font-size:14px}
 </style>
 <div id="pgDepot" hidden></div>
+<div id="pgNew" hidden>
+<section class="hero">
+<div><p class="mut" style="margin:0">Börsengänge der letzten 12 Monate</p><h2 id="nHead">Newcomer werden geladen</h2><p class="mut" id="nSub" style="margin:8px 0 0"></p>
+<div class="prog"><i id="nProg" style="width:0"></i></div></div>
+<div class="pick" id="nPick"><span class="mut small">Beste Newcomer-Chance</span><span class="big">–</span></div>
+</section>
+<div class="risk"><b>Spekulativ – nur Spielgeld.</b> Neue Börsenfirmen haben kurze Geschichte, schwanken stark, und viele liegen Jahre später unter ihrem Ausgabepreis. Ein Kurs im Cent-Bereich heißt nicht „günstig“: Entscheidend ist, was die ganze Firma kostet, nicht eine einzelne Aktie. Cent-Aktien (Pennystocks) werden oft manipuliert („Pump and Dump“) – die App sortiert sie aus. Buffett selbst kauft keine Börsengänge; den Burggraben sieht man hier erst in frühen Anzeichen.</div>
+<section class="plset" style="margin-top:16px">
+<label>Spielgeld pro Monat (€)<input id="nAmt" type="number" inputmode="decimal" min="0" step="10"></label>
+<label>Aufteilen auf höchstens<input id="nN" type="number" inputmode="numeric" min="1" max="5"></label>
+</section>
+<section>
+<h2 style="font-size:28px">Newcomer-Rangliste</h2>
+<table class="stack"><thead><tr><th>Aktie</th><th class="r">Kurs</th><th class="r">seit Börsengang</th><th>Newcomer-Score</th><th>Urteil</th><th class="r">Vorschlag</th></tr></thead><tbody id="tb6"></tbody></table>
+<h2 style="font-size:28px;margin-top:30px">Demnächst an der Börse</h2>
+<p class="small mut" style="margin:4px 0 12px">Geplante Börsengänge der nächsten 30 Tage in den USA. Bewerten lässt sich eine Firma erst nach ihren ersten Zahlen – vormerken ja, blind zeichnen nein.</p>
+<div id="upc"></div>
+<h2 style="font-size:28px;margin-top:30px">So prüft der Newcomer-Check</h2>
+<ol id="ncrit"></ol>
+<p class="small mut">„Chance (klein)“ ab 70 Punkten und nur ohne Pennystock-Warnung, „Beobachten“ ab 50, sonst „Finger weg“. Daten: Finnhub-IPO-Kalender (nur US-Börsen) und die bekannten Kennzahlen. Nachrichten fließen über die Stimmung ein; wohin ein Trend geht, kann niemand sicher vorhersagen. Keine Anlageberatung.</p>
+</section>
+</div>
 <div id="pgPlan" hidden>
 <section class="hero">
 <div><p class="mut" style="margin:0">Dein Sparplan für diesen Monat</p><h2 id="plSum">–</h2><p class="mut" id="plSub" style="margin:8px 0 0"></p></div>
@@ -234,6 +256,8 @@ a.look{font-size:13px;color:var(--grn);font-weight:600}
 select{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--pan);padding:0 10px;width:100%}
 .secg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.secg h3{font-size:16px;margin:0 0 8px}
 .sr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:3px 0}.sr .bar{max-width:none;width:100%;margin:0}.sr.warn .bar i{background:var(--acc)}.sr .r{text-align:right;font-variant-numeric:tabular-nums}
+.risk{background:color-mix(in srgb,var(--acc) 12%,var(--pan));border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:14px;padding:12px 14px;font-size:14px}
+.v.chance{background:var(--sun);border-color:var(--sun);color:#1c1a10}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 </style>
 <dialog id="dlg"><div class="dh"><h3 id="dT"></h3><button id="dX" aria-label="Schließen">✕</button></div><div class="db" id="dB"></div></dialog>
@@ -437,7 +461,7 @@ function reason(r){
 
 function render(){
  const all=list.map(evalS).filter(Boolean).sort(byRank);
- $('#tL').textContent=`Liste ${list.length}/${MAXL}`;
+ $('#tL').textContent=`Liste ${list.length}`;
  for(const th of document.querySelectorAll('th[data-mos]'))th.textContent=cfg.strat==='m'?'vs. S&P 500':'Sicherheitsmarge';
  for(const b of document.querySelectorAll('#strat button'))b.setAttribute('aria-pressed',b.dataset.st===cfg.strat);
  $('#rlT').textContent=cfg.strat==='m'?'Rangliste im Mayer-Stil':'Rangliste nach Buffett-Regeln';
@@ -457,7 +481,7 @@ function render(){
   +loading.map(s=>`<tr><td class="nm"><b>${esc(s)}</b><span class="small ${err[s]?'dn':'mut'}">${err[s]?esc(err[s]):'lädt …'}</span></td><td></td><td></td><td></td><td></td><td>${err[s]?`<button data-rm="${esc(s)}">Entfernen</button>`:''}</td></tr>`).join('')
   +(!rows.length&&!loading.length?`<tr><td colspan="6" class="mut">Keine Aktie in dieser Gruppe.</td></tr>`:'');
  if(lastUpd)$('#upd').textContent='Zuletzt aktualisiert: '+lastUpd.toLocaleTimeString('de-DE');
- renderTop();renderTop3();renderPlan();
+ renderTop();renderTop3();renderPlan();renderNew();
  if(open&&$('#dlg').open)detail(open,true);
 }
 
@@ -474,6 +498,7 @@ ${r.mo?`<div class="moat"><div class="mh"><b>Burggraben: ${r.mo.lvl}</b><span cl
 <label class="small mut" for="isinIn">ISIN ${isins[sym]?'ändern':'eintragen'} – einmal nachschlagen, dann immer mit einem Tipp kopieren</label>
 <div class="isrow"><input id="isinIn" value="${esc(isins[sym]||'')}" placeholder="z. B. US…" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="isinSave" class="pri">Speichern</button></div>
 <p class="small" id="isinMsg" style="margin:6px 0 0"><a class="look" href="https://www.google.com/search?q=${encodeURIComponent(r.name+' '+sym+' ISIN')}" target="_blank" rel="noopener">ISIN im Internet nachschlagen ↗</a>${/^[A-Z]+$/.test(sym)?' · Bei Weltkonzernen ist das die US-Notierung (ADR); im Depot findest du auch die Heimatbörse.':''}</p></div>
+${ipoOf(sym)?(()=>{const n=evalN(sym);return n?`<div class="moat"><div class="mh"><b>Newcomer-Check</b><span class="v ${n.v==='avoid'?'avoid':n.v}">${NVT[n.v]} · ${n.score}</span></div><ul style="margin-top:8px">${n.rows.map(x=>`<li class="${x.v==null?'mut':x.ok?'':'dn'}">${x.v==null?'–':x.ok?'✓':'✗'} <b>${esc(x.n)}:</b> ${x.v==null?'keine Daten':x.fmt?x.fmt(x.v):nf(x.v,x.u?0:1)+(x.u?' %':'')}</li>`).join('')}</ul><p class="small mut" style="margin:6px 0 0">Börsengang am ${esc(n.ip.date.split('-').reverse().join('.'))}${n.ip.price?' zu '+esc(n.ip.price)+' $':''}. Die Buffett-Bewertung darunter ist bei so jungen Firmen nur eingeschränkt aussagekräftig.</p></div>`:''})():''}
 <h3 style="font-size:20px;margin:18px 0 4px">Deine Einschätzung</h3>
 <p class="small mut" style="margin:0 0 6px">Buffetts Grundsätze, die keine Zahl messen kann. Unbeantwortet zählen sie nicht.</p>
 ${QS.map(q=>`<div class="qq"><div><b>${q.n}</b><br><span class="small mut">${q.why}</span></div><div class="qb">${[['y','Ja'],['u','Unsicher'],['n','Nein']].map(([v,l])=>`<button data-q="${q.k}:${v}" aria-pressed="${r.ans[q.k]===v}">${l}</button>`).join('')}</div></div>`).join('')}
@@ -562,16 +587,74 @@ function connect(){
 /* ---------- Weltweite Suche ---------- */
 const UNI=`AAPL MSFT NVDA AMZN GOOGL META BRK.B AVGO TSLA LLY JPM V UNH XOM MA JNJ PG HD COST ABBV MRK CVX KO PEP WMT BAC ADBE CRM NFLX ORCL TMO ACN MCD CSCO ABT LIN DHR WFC TXN DIS AMD PM INTU VZ CMCSA NEE IBM AMGN QCOM CAT HON UNP GE SPGI LOW BA AMAT ISRG RTX GS NOW BKNG ELV PFE T PLD SYK MS BLK MDT DE TJX LMT ADP VRTX SCHW CB MMC ADI GILD LRCX AXP C MO CI MDLZ REGN BMY SO DUK ZTS PGR CME SBUX ETN EOG ICE SHW CL BSX KLAC SNPS CDNS MCO ITW APH ORLY AZO MSI ROP HCA AON TGT NOC GD CTAS FDX MCK EMR PSX MPC VLO WM ECL APD NKE MMM CSX NSC USB PNC TFC MET AFL AIG TRV ALL HUM CVS KMB GIS HSY KHC MNST KDP STZ EL CLX CHD ADM SYY KR DG ROST YUM CMG DPZ LULU TSCO POOL WSM BBY EBAY PYPL FI FIS IDXX MTD WAT A IQV RMD EW DXCM ALGN BDX BAX STE CAH COR PAYX CPRT FAST ODFL CHRW EXPD JBHT UPS GWW SNA PH DOV ROK AME XYL TT CARR OTIS JCI PCAR CMI MU INTC HPQ DELL ANET FTNT PANW CRWD ADSK MSCI FICO VRSK EA TTWO COF SYF BK STT NTRS TROW AMP RJF NDAQ CBOE BRO AJG WTW NVR PHM DHI LEN MAR HLT COP OXY SLB HAL DVN FANG NUE FCX NEM DOW DD PPG VMC MLM TSM ASML NVO SAP TM SONY UL BUD DEO AZN GSK NVS SNY HSBC SHEL BP TTE EQNR RIO BHP VALE BABA PDD JD BIDU NTES TCOM INFY WIT HDB IBN MUFG SMFG HMC RELX LYG BCS ING SAN BBVA DB CNI CP ENB TD RY BMO BNS SHOP TRI BN ABEV ITUB NU MELI SE CPNG ARM SPOT LOGI CHKP ERIC NOK PHG STLA RACE FMX KOF`.split(' ');
 const fresh=(t,ms)=>t&&Date.now()-t<ms;
+/* ---------- Newcomer ---------- */
+let ipo=ls.get('br_ipo',{at:0,items:[]});
+let nplan={amt:50,n:3,...ls.get('br_nplan',{})};
+const ipoPrice=x=>{const m=String(x.price||'').match(/[\d.]+/);return m?+m[0]:null};
+const NEW=()=>ipo.items.filter(x=>x.status==='priced'&&x.symbol&&Date.parse(x.date)<=Date.now()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,80);
+const ipoOf=s=>ipo.items.find(x=>x.symbol===s&&x.status==='priced');
+async function loadIpo(){
+ if(!key||fresh(ipo.at,12*36e5))return;
+ try{const d=await api(`/calendar/ipo?from=${ymd(new Date(Date.now()-365*864e5))}&to=${ymd(new Date(Date.now()+30*864e5))}`,4);
+  ipo={at:Date.now(),items:(d?.ipoCalendar||[]).map(x=>({date:x.date,name:String(x.name||''),symbol:String(x.symbol||''),price:String(x.price||''),status:String(x.status||''),exchange:String(x.exchange||''),value:x.totalSharesValue||null}))};
+  ls.set('br_ipo',ipo);dirty=true;
+ }catch(e){}
+}
+const NCRIT=[
+ {k:'g',n:'Umsatzwachstum zum Vorjahr',why:'Newcomer müssen schnell wachsen, um sich durchzusetzen.',u:'%',hi:1,t:20,w:2,f:m=>pick(m,'revenueGrowthTTMYoy','revenueGrowthQuarterlyYoy','revenueGrowth3Y')},
+ {k:'gm',n:'Bruttomarge',why:'Frühes Burggraben-Zeichen: hohe Marge heißt Preissetzungsmacht, schwer kopierbar.',u:'%',hi:1,t:40,w:2,f:m=>pick(m,'grossMarginTTM','grossMarginAnnual')},
+ {k:'nm',n:'Nettomarge (auf dem Weg zum Gewinn)',why:'Verluste sind bei Jungen normal – aber nicht zu tiefe.',u:'%',hi:1,t:-10,w:1,f:m=>pick(m,'netProfitMarginTTM','netProfitMarginAnnual')},
+ {k:'cr',n:'Finanzpolster (Current Ratio)',why:'Genug Geld, um die nächsten Jahre ohne neue Aktien zu überstehen.',u:'',hi:1,t:1.5,w:2,f:m=>pick(m,'currentRatioQuarterly','currentRatioAnnual')},
+ {k:'de',n:'Schulden / Eigenkapital',why:'Wenig Schulden – Buffetts Regel gilt auch hier.',u:'',hi:0,t:1,w:1,f:m=>pick(m,'totalDebt/totalEquityQuarterly','totalDebt/totalEquityAnnual')},
+ {k:'ip',n:'Kurs gegenüber Ausgabepreis',why:'Liegt der Kurs über dem Ausgabepreis, hat der Markt den Newcomer angenommen.',u:'%',hi:1,t:0,w:1,f:(m,p,s)=>{const i=ipoPrice(ipoOf(s)||{});return i&&p?(p/i-1)*100:null}},
+ {k:'ns',n:'Nachrichten-Stimmung (7 Tage)',why:'Was die Welt gerade über die Firma meldet.',u:'',hi:1,t:0,w:1,fmt:v=>v>0.15?'positiv':v<-0.15?'negativ':'neutral',f:(m,p,s)=>cache[s]?.n?newsSent(s).s:null},
+ {k:'pen',n:'Kein Pennystock',why:'Unter 1 $ Kurs oder unter 300 Mio. $ Börsenwert: hohe Manipulationsgefahr – Ausschluss.',u:'',hi:1,t:1,w:0,must:1,fmt:v=>v?'ok':'Pennystock',f:(m,p)=>{const mc=pick(m,'marketCapitalization');if(!p)return null;return p>=1&&(mc==null||mc>=300)?1:0}}
+];
+function evalN(s){
+ const c=cache[s];if(!c||!c.m)return null;
+ const m=c.m,p=live[s]?.c??c.q?.c??null,ip=ipoOf(s);
+ let got=0,tot=0;
+ const rows=NCRIT.map(x=>{const v=x.f(m,p,s),ok=v!=null&&(x.hi?(x.k==='ip'||x.k==='ns'?v>x.t:v>=x.t):v>=0&&v<=x.t);tot+=x.w;if(ok)got+=x.w;return{...x,v,ok}});
+ const known=rows.filter(r=>r.v!=null&&r.w).length,score=Math.round(got/tot*100),pen=rows.find(x=>x.k==='pen');
+ const v=!p||known<3?'na':pen.v===0?'avoid':score>=70?'chance':score>=50?'watch':'avoid';
+ return{sym:s,name:c.prof?.name||ip?.name||s,cur:c.prof?.currency||'USD',p,dp:live[s]?.dp??c.q?.dp??null,rows,score,v,ip,since:rows.find(x=>x.k==='ip').v};
+}
+const NVT={chance:'Chance (klein)',watch:'Beobachten',avoid:'Finger weg',na:'Daten fehlen'};
+function fillNew(){$('#nAmt').value=nplan.amt;$('#nN').value=nplan.n}
+for(const id of['nAmt','nN'])$('#'+id).addEventListener('input',()=>{nplan={amt:Math.max(0,parseFloat(String($('#nAmt').value).replace(',','.'))||0),n:Math.max(1,Math.min(5,parseInt($('#nN').value)||1))};ls.set('br_nplan',nplan);renderNew()});
+function renderNew(){
+ if(page!=='neu')return;
+ $('#ncrit').innerHTML=NCRIT.map(x=>`<li><b>${esc(x.n)}</b>${x.w?` ${x.k==='ns'?'positiv':(x.hi?(x.k==='ip'?'>':'≥'):'≤')+' '+nf(x.t,x.u?0:1)+(x.u?' %':'')} <span class="mut">(Gewicht ${x.w})</span>`:' <span class="mut">(Pflicht)</span>'} – ${esc(x.why)}</li>`).join('');
+ if(!key){$('#nHead').textContent='Braucht deinen Finnhub-Schlüssel';$('#nSub').textContent='Mit Beispieldaten gibt es keinen Börsengang-Kalender.';$('#tb6').innerHTML='';$('#upc').innerHTML='';return}
+ const nw=NEW(),done=nw.filter(x=>cache[x.symbol]?.m&&cache[x.symbol]?.q).length;
+ $('#nProg').style.width=(nw.length?done/nw.length*100:0)+'%';
+ const all=nw.map(x=>evalN(x.symbol)).filter(r=>r&&r.v!=='na').sort((a,b)=>({chance:0,watch:1,avoid:2}[a.v]-{chance:0,watch:1,avoid:2}[b.v])||b.score-a.score);
+ const ch=all.filter(r=>r.v==='chance'),top=ch.slice(0,nplan.n),sw=top.reduce((a,r)=>a+r.score,0);
+ const alloc={};for(const r of top)alloc[r.sym]=Math.round(nplan.amt*r.score/sw/5)*5;
+ $('#nHead').textContent=ip0(ch.length,nw.length);
+ $('#nSub').textContent=ipo.at?`Geprüft: ${done} von ${nw.length} Börsengängen${done<nw.length?' – läuft weiter, solange die App offen ist':''}`:'Kalender wird geladen …';
+ const b=ch[0];
+ $('#nPick').innerHTML=b?`<span class="mut small">Beste Newcomer-Chance</span><span class="big">${esc(b.name)}</span><span class="num">${nf(b.p)} ${esc(b.cur)} · Score ${b.score} · ${b.since==null?'':(b.since>=0?'+':'')+nf(b.since,0)+' % seit Börsengang'}</span><span class="small mut">Börsengang ${esc((b.ip?.date||'').split('-').reverse().join('.'))}. Nur ein kleiner Betrag – siehe Vorschlag unten.</span>`:'<span class="mut small">Beste Newcomer-Chance</span><span class="big">Keine</span><span class="small mut">Gerade erfüllt kein Newcomer die Regeln. Das ist bei jungen Firmen häufig – Geduld schützt dein Spielgeld.</span>';
+ $('#tb6').innerHTML=all.slice(0,40).map(r=>`<tr data-s="${esc(r.sym)}"><td class="nm"><b>${esc(r.name)}</b><span class="ids">${idLine(r.sym)}</span><span class="small mut">Börsengang ${esc((r.ip?.date||'').split('-').reverse().join('.'))}${r.ip?.price?' zu '+esc(r.ip.price)+' $':''}</span></td><td class="r num">${nf(r.p)} ${esc(r.cur)}</td><td class="r num ${r.since<0?'dn':'up'}">${r.since==null?'–':(r.since>=0?'+':'')+nf(r.since,0)+' %'}</td><td class="num"><span class="bar"><i style="width:${r.score}%"></i></span>${r.score}</td><td><span class="v ${r.v==='avoid'?'avoid':r.v}">${NVT[r.v]}</span></td><td class="r num">${alloc[r.sym]?'<b>'+nf(alloc[r.sym],0)+' €</b>':''}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Daten werden geladen …</td></tr>';
+ const up=ipo.items.filter(x=>x.status!=='priced'&&x.status!=='withdrawn'&&Date.parse(x.date)>=Date.now()-864e5).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,15);
+ $('#upc').innerHTML=up.length?`<table class="stack"><thead><tr><th>Datum</th><th>Firma</th><th>Kürzel</th><th class="r">Preisspanne</th><th>Börse</th></tr></thead><tbody>${up.map(x=>`<tr><td>${esc(x.date.split('-').reverse().join('.'))}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.symbol||'–')}</td><td class="r num">${x.price?esc(x.price)+' $':'–'}</td><td>${esc(x.exchange)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Keine geplanten Börsengänge gefunden.</p>';
+}
+const ip0=(c,n)=>!n?'Newcomer werden geladen':c?`${c} Newcomer ${c===1?'sieht':'sehen'} vielversprechend aus`:'Gerade kein Newcomer überzeugt';
+$('#tb6').onclick=e=>{const s=e.target.closest('tr[data-s]')?.dataset.s;if(s)detail(s)};
 function nextJob(){
  const cand=UNI.filter(s=>cache[s]?.m&&!inflight.has(s)).map(evalS).filter(r=>r&&r.qual>=60).sort((a,b)=>b.qual-a.qual).slice(0,60);
+ if(key&&!fresh(ipo.at,12*36e5)&&!inflight.has('__ipo'))return['__ipo',loadIpo];
+ const nw=NEW().map(x=>x.symbol).filter(s=>!inflight.has(s));
+ if(page==='neu'){const a=nw.find(s=>!cache[s]?.m||cache[s].ver!==3);if(a)return[a,()=>fetchMetrics(a,5)];const b=nw.find(s=>!cache[s]?.q);if(b)return[b,()=>fetchQuote(b,5)];const c=nw.map(evalN).filter(r=>r&&r.v==='chance'&&!fresh(cache[r.sym].n?.at,36e5))[0];if(c)return[c.sym,()=>loadNews(c.sym,5)]}
  const noQ=cand.find(r=>!cache[r.sym].q);
  if(noQ)return[noQ.sym,()=>fetchQuote(noQ.sym,5)];
  const todo=UNI.find(s=>!inflight.has(s)&&(!fresh(cache[s]?.at,864e5)||(cache[s]?.m&&Object.keys(cache[s].m).length&&cache[s].ver!==3)));
  if(todo)return[todo,()=>fetchMetrics(todo,5)];
  const old=cand.filter(r=>!fresh(cache[r.sym].q?.t,3e5)&&!watched().includes(r.sym)).sort((a,b)=>(cache[a.sym].q?.t||0)-(cache[b.sym].q?.t||0))[0];
  if(old)return[old.sym,()=>fetchQuote(old.sym,5)];
- const nw=cand.filter(r=>r.v==='buy'&&!fresh(cache[r.sym].n?.at,36e5)).slice(0,10)[0];
- if(nw)return[nw.sym,()=>loadNews(nw.sym,5)];
+ const nb=cand.filter(r=>r.v==='buy'&&!fresh(cache[r.sym].n?.at,36e5)).slice(0,10)[0];
+ if(nb)return[nb.sym,()=>loadNews(nb.sym,5)];
+ {const a=nw.find(s=>!cache[s]?.m||cache[s].ver!==3);if(a)return[a,()=>fetchMetrics(a,5)];const b=nw.find(s=>!cache[s]?.q||!fresh(cache[s].q.t,36e5));if(b)return[b,()=>fetchQuote(b,5)]}
  return null;
 }
 async function scanner(){
@@ -605,7 +688,7 @@ function addSym(s){
  list.push(s);ls.set('br_list',list);sub(s);render();load(s);return true;
 }
 function alertMsg(t){setStat('',t)}
-function route(){const h=location.hash;page=h==='#top'?'top':h==='#plan'?'plan':'liste';$('#pgList').hidden=page!=='liste';$('#pgTop').hidden=page!=='top';$('#pgDepot').hidden=true;$('#pgPlan').hidden=page!=='plan';if(page==='plan')fillPlan();for(const[id,pg]of[['tL','liste'],['tT','top'],['tP','plan']])$('#'+id).setAttribute('aria-current',page===pg?'page':'false');render()}
+function route(){const h=location.hash;page=h==='#top'?'top':h==='#plan'?'plan':h==='#neu'?'neu':'liste';$('#pgList').hidden=page!=='liste';$('#pgTop').hidden=page!=='top';$('#pgDepot').hidden=true;$('#pgPlan').hidden=page!=='plan';$('#pgNew').hidden=page!=='neu';if(page==='plan')fillPlan();if(page==='neu')fillNew();for(const[id,pg]of[['tL','liste'],['tT','top'],['tP','plan'],['tN','neu']])$('#'+id).setAttribute('aria-current',page===pg?'page':'false');render()}
 function renderTop3(){
  const el=$('#top3');if(page!=='liste')return;
  if(!key){el.innerHTML='';return}
